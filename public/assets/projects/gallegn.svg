@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#181818"/>
+      <stop offset="100%" stop-color="#101010"/>
+    </linearGradient>
+    <linearGradient id="laptopGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222222"/>
+      <stop offset="100%" stop-color="#151515"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1d24"/>
+      <stop offset="100%" stop-color="#0f1115"/>
+    </linearGradient>
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="20" stdDeviation="25" flood-color="#000000" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas with Subtle Technical Grid -->
+  <rect width="800" height="500" rx="12" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="800" height="500" fill="none" stroke="#252525" stroke-width="1"/>
+  
+  <!-- Subtle Grid Pattern Lines -->
+  <line x1="80" y1="0" x2="80" y2="500" stroke="#222222" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="720" y1="0" x2="720" y2="500" stroke="#222222" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="0" y1="60" x2="800" y2="60" stroke="#222222" stroke-width="1"/>
+  <line x1="0" y1="440" x2="800" y2="440" stroke="#222222" stroke-width="1"/>
+
+  <!-- Top Status Bar -->
+  <text x="30" y="38" font-family="'JetBrains Mono', monospace" font-size="11" fill="#777777" letter-spacing="1">PROJECT // 01 · PRODUCTION DEPLOYMENT</text>
+  <rect x="660" y="24" width="110" height="24" rx="12" fill="rgba(215, 25, 45, 0.15)" stroke="#D7192D" stroke-width="1"/>
+  <circle cx="674" cy="36" r="3.5" fill="#D7192D"/>
+  <text x="686" y="40" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#F5F5F5">gallegn.com</text>
+
+  <!-- MacBook Pro Mockup Screen -->
+  <g filter="url(#dropShadow)" transform="translate(60, 80)">
+    <!-- Laptop Body -->
+    <rect x="0" y="0" width="540" height="330" rx="14" fill="url(#laptopGrad)" stroke="#383838" stroke-width="2"/>
+    <!-- Laptop Notch / Camera -->
+    <rect x="250" y="5" width="40" height="4" rx="2" fill="#111111"/>
+    
+    <!-- Screen Display Area -->
+    <rect x="14" y="16" width="512" height="298" rx="8" fill="url(#screenGrad)"/>
+    
+    <!-- Real Estate Web App UI -->
+    <!-- App Navbar -->
+    <rect x="14" y="16" width="512" height="36" fill="#14161d" stroke="#282c37" stroke-width="1"/>
+    <text x="30" y="38" font-family="'Sora', sans-serif" font-weight="800" font-size="13" fill="#FFFFFF">GALLEG<tspan fill="#D7192D">N</tspan></text>
+    <text x="140" y="38" font-family="'Inter', sans-serif" font-size="10" fill="#AAAAAA">Acheter</text>
+    <text x="190" y="38" font-family="'Inter', sans-serif" font-size="10" fill="#AAAAAA">Louer</text>
+    <text x="235" y="38" font-family="'Inter', sans-serif" font-size="10" fill="#AAAAAA">Terrains</text>
+    <text x="290" y="38" font-family="'Inter', sans-serif" font-size="10" fill="#AAAAAA">Agences</text>
+    <rect x="420" y="24" width="90" height="20" rx="4" fill="#D7192D"/>
+    <text x="432" y="38" font-family="'Inter', sans-serif" font-size="9" font-weight="600" fill="#FFFFFF">+ Publier une annonce</text>
+
+    <!-- App Hero Section -->
+    <rect x="26" y="62" width="488" height="90" rx="6" fill="#1c202a"/>
+    <text x="44" y="90" font-family="'Sora', sans-serif" font-weight="700" font-size="15" fill="#FFFFFF">Trouvez votre bien immobilier en Guinée</text>
+    <text x="44" y="106" font-family="'Inter', sans-serif" font-size="10" fill="#8892a4">Maisons, appartements, terrains et locaux commerciaux certifiés</text>
+    
+    <!-- Search Bar in App -->
+    <rect x="44" y="118" width="452" height="26" rx="4" fill="#101217" stroke="#2d3342" stroke-width="1"/>
+    <text x="56" y="135" font-family="'Inter', sans-serif" font-size="9" fill="#717b8f">Rechercher une ville, une commune, un quartier (Conakry, Kindia...)</text>
+    <rect x="428" y="121" width="64" height="20" rx="3" fill="#D7192D"/>
+    <text x="442" y="135" font-family="'Inter', sans-serif" font-size="9" font-weight="600" fill="#FFFFFF">Rechercher</text>
+
+    <!-- Property Cards Grid -->
+    <!-- Card 1 -->
+    <g transform="translate(26, 162)">
+      <rect width="156" height="140" rx="6" fill="#191c24" stroke="#282d3b" stroke-width="1"/>
+      <rect width="156" height="78" rx="6" fill="#242b38"/>
+      <!-- Property illustration -->
+      <path d="M40 60 L78 30 L116 60 Z" fill="#2e3849"/>
+      <rect x="54" y="48" width="48" height="30" fill="#1c222c"/>
+      <rect x="10" y="10" width="55" height="16" rx="3" fill="#D7192D"/>
+      <text x="16" y="21" font-family="'Inter', sans-serif" font-size="8" font-weight="700" fill="#FFFFFF">À LOUER</text>
+      <text x="10" y="94" font-family="'Sora', sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Villa Moderne 4 Ch.</text>
+      <text x="10" y="106" font-family="'Inter', sans-serif" font-size="8" fill="#7a8599">Kipé, Ratoma · Conakry</text>
+      <text x="10" y="126" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#D7192D">4 500 000 GNF/m</text>
+    </g>
+
+    <!-- Card 2 -->
+    <g transform="translate(192, 162)">
+      <rect width="156" height="140" rx="6" fill="#191c24" stroke="#282d3b" stroke-width="1"/>
+      <rect width="156" height="78" rx="6" fill="#222834"/>
+      <path d="M40 60 L78 35 L116 60 Z" fill="#2a3344"/>
+      <rect x="60" y="44" width="36" height="34" fill="#191f28"/>
+      <rect x="10" y="10" width="50" height="16" rx="3" fill="#2d3748"/>
+      <text x="16" y="21" font-family="'Inter', sans-serif" font-size="8" font-weight="700" fill="#FFFFFF">VENTE</text>
+      <text x="10" y="94" font-family="'Sora', sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Appartement F3</text>
+      <text x="10" y="106" font-family="'Inter', sans-serif" font-size="8" fill="#7a8599">Camayenne, Dixinn</text>
+      <text x="10" y="126" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#F5F5F5">650 000 000 GNF</text>
+    </g>
+
+    <!-- Card 3 -->
+    <g transform="translate(358, 162)">
+      <rect width="156" height="140" rx="6" fill="#191c24" stroke="#282d3b" stroke-width="1"/>
+      <rect width="156" height="78" rx="6" fill="#202530"/>
+      <polygon points="20,70 78,40 136,70" fill="#27303e"/>
+      <rect x="10" y="10" width="58" height="16" rx="3" fill="#2d3748"/>
+      <text x="16" y="21" font-family="'Inter', sans-serif" font-size="8" font-weight="700" fill="#FFFFFF">TERRAIN</text>
+      <text x="10" y="94" font-family="'Sora', sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Parcelle 500m²</text>
+      <text x="10" y="106" font-family="'Inter', sans-serif" font-size="8" fill="#7a8599">Coyah · Titre foncier</text>
+      <text x="10" y="126" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#F5F5F5">180 000 000 GNF</text>
+    </g>
+  </g>
+
+  <!-- Smartphone Mobile Mockup Floating on the Right -->
+  <g filter="url(#dropShadow)" transform="translate(560, 110)">
+    <rect width="180" height="320" rx="26" fill="#121212" stroke="#444444" stroke-width="3"/>
+    <!-- Speaker & Dynamic Island -->
+    <rect x="65" y="10" width="50" height="12" rx="6" fill="#000000"/>
+    <!-- Mobile Screen -->
+    <rect x="8" y="26" width="164" height="282" rx="18" fill="#14171f"/>
+    <!-- Mobile App Header -->
+    <text x="20" y="52" font-family="'Sora', sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">GALLEG<tspan fill="#D7192D">N</tspan></text>
+    <circle cx="156" cy="48" r="8" fill="#252a36"/>
+    <!-- Mobile Quick Search -->
+    <rect x="16" y="64" width="148" height="28" rx="6" fill="#1c212c"/>
+    <text x="26" y="82" font-family="'Inter', sans-serif" font-size="8" fill="#778298">Où cherchez-vous ?</text>
+    <!-- Mobile Property Card -->
+    <rect x="16" y="102" width="148" height="130" rx="8" fill="#1c212b" stroke="#2b3242" stroke-width="1"/>
+    <rect x="16" y="102" width="148" height="70" rx="8" fill="#293242"/>
+    <text x="24" y="186" font-family="'Sora', sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">Villa Ratoma</text>
+    <text x="24" y="198" font-family="'Inter', sans-serif" font-size="7" fill="#828d9e">Conakry, Guinée</text>
+    <text x="24" y="218" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#D7192D">4.5M GNF/m</text>
+    <!-- Bottom Mobile Nav -->
+    <rect x="8" y="274" width="164" height="34" fill="#101217"/>
+    <circle cx="45" cy="290" r="5" fill="#D7192D"/>
+    <circle cx="90" cy="290" r="5" fill="#444a57"/>
+    <circle cx="135" cy="290" r="5" fill="#444a57"/>
+  </g>
+
+  <!-- Technical Stack Badges Footer -->
+  <g transform="translate(30, 465)">
+    <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="9" fill="#888888">STACK :</text>
+    <text x="50" y="0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#D7192D">DJANGO REST</text>
+    <text x="135" y="0" font-family="'JetBrains Mono', monospace" font-size="9" fill="#555555">·</text>
+    <text x="145" y="0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#F5F5F5">REACT + VITE</text>
+    <text x="235" y="0" font-family="'JetBrains Mono', monospace" font-size="9" fill="#555555">·</text>
+    <text x="245" y="0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#F5F5F5">POSTGRESQL</text>
+    <text x="330" y="0" font-family="'JetBrains Mono', monospace" font-size="9" fill="#555555">·</text>
+    <text x="340" y="0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#F5F5F5">DOCKER</text>
+    <text x="395" y="0" font-family="'JetBrains Mono', monospace" font-size="9" fill="#555555">·</text>
+    <text x="405" y="0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#F5F5F5">DIGITALOCEAN</text>
+  </g>
+</svg>

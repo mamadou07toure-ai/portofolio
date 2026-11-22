@@ -1,0 +1,97 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.section {
+  padding-top: $space-2xl;
+  padding-bottom: $space-section;
+  background-color: #101010;
+
+  @include laptop {
+    padding-bottom: $space-3xl;
+  }
+}
+
+.container {
+  @include container;
+}
+
+.ctaBox {
+  position: relative;
+  overflow: hidden;
+  padding: $space-3xl $space-2xl;
+  background-color: #161616;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-lg;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+
+  @include tablet {
+    padding: $space-2xl $space-md;
+  }
+}
+
+.accentGlow {
+  position: absolute;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 300px;
+  background: radial-gradient(
+    circle,
+    rgba(215, 25, 45, 0.25) 0%,
+    transparent 70%
+  );
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  margin-bottom: $space-md;
+}
+
+.monoTag {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: #888888;
+}
+
+.statusBadge {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: #38a169;
+  font-weight: 700;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: $color-white;
+  margin-bottom: $space-sm;
+}
+
+.subtitle {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  color: #aaaaaa;
+  max-width: 600px;
+  margin-bottom: $space-xl;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  flex-wrap: wrap;
+  justify-content: center;
+}

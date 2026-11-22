@@ -1,0 +1,180 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 84px;
+  z-index: 999;
+  transition: all $duration-normal $ease-out-expo;
+  background-color: transparent;
+
+  &.scrolled {
+    height: 72px;
+    background-color: rgba(16, 16, 16, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  &.menuOpen {
+    background-color: transparent;
+    border-bottom-color: transparent;
+  }
+}
+
+.inner {
+  @include container;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Logo M.TOURE
+.logoLink {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  z-index: 1001;
+}
+
+.monogram {
+  font-family: $font-heading;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: $color-white;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mLetter {
+  color: $color-white;
+}
+
+.dot {
+  color: $color-red;
+  margin: 0 1px;
+}
+
+.name {
+  color: #c8c8c8;
+  font-weight: 700;
+}
+
+// Desktop nav
+.desktopNav {
+  display: flex;
+  align-items: center;
+
+  @include laptop {
+    display: none;
+  }
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: $space-xl;
+}
+
+.navItem {
+  position: relative;
+}
+
+.navLink {
+  font-family: $font-body;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #999999;
+  transition: color $duration-fast ease;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &:hover {
+    color: $color-white;
+  }
+
+  &.active {
+    color: $color-white;
+    font-weight: 600;
+  }
+}
+
+.activeDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: $color-red;
+}
+
+// Actions
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  z-index: 1001;
+}
+
+.contactBtn {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 18px;
+  border: 1px solid rgba(215, 25, 45, 0.4);
+  background-color: rgba(215, 25, 45, 0.08);
+  color: #ffffff;
+  border-radius: $radius-sm;
+  transition: all $duration-fast ease;
+
+  &:hover {
+    background-color: $color-red;
+    border-color: $color-red;
+    box-shadow: 0 4px 16px rgba(215, 25, 45, 0.35);
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.menuTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  color: $color-white;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-sm;
+  transition: all $duration-fast ease;
+
+  &:hover {
+    border-color: $color-red;
+    color: $color-red;
+    background-color: rgba(215, 25, 45, 0.08);
+  }
+}
+
+.menuText {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.menuIcon {
+  display: flex;
+  align-items: center;
+}

@@ -1,0 +1,290 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.page {
+  background-color: #101010;
+  min-height: 100vh;
+}
+
+.heroHeader {
+  padding-top: 150px;
+  padding-bottom: $space-3xl;
+  background-color: #121212;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  @include laptop {
+    padding-top: 120px;
+    padding-bottom: $space-2xl;
+  }
+}
+
+.container {
+  @include container;
+}
+
+.monoTag {
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  color: $color-red;
+  display: block;
+  margin-bottom: $space-xs;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: $color-white;
+  margin-bottom: $space-sm;
+}
+
+.subtitle {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  color: #999999;
+  max-width: 720px;
+  line-height: 1.6;
+}
+
+.contentSection {
+  padding-top: $space-3xl;
+  padding-bottom: $space-section;
+
+  @include laptop {
+    padding-bottom: $space-3xl;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: $space-3xl;
+  align-items: flex-start;
+
+  @include laptop {
+    grid-template-columns: 1fr;
+    gap: $space-2xl;
+  }
+}
+
+// Form Card
+.formCol {
+  width: 100%;
+}
+
+.formCard {
+  background-color: #151515;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: $radius-md;
+  padding: $space-2xl;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+
+  @include tablet {
+    padding: $space-lg;
+  }
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: $space-md;
+  margin-bottom: $space-xl;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.formBadge {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: $color-red;
+  font-weight: 700;
+}
+
+.formNote {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: #777777;
+}
+
+// Info & Channels Column
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xl;
+}
+
+.infoCard {
+  background-color: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: $radius-md;
+  padding: $space-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.infoRow {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-md;
+}
+
+.infoIcon {
+  color: $color-red;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.infoLabel {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: #777777;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.infoValue {
+  font-size: 0.9375rem;
+  color: $color-white;
+  line-height: 1.5;
+}
+
+// Channels Card
+.channelsCard {
+  background-color: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: $radius-md;
+  padding: $space-xl;
+}
+
+.cardTag {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: $color-red;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.channelsTitle {
+  font-family: $font-heading;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: $color-white;
+  margin-bottom: $space-lg;
+}
+
+.channelsList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.channelLink {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  padding: 12px 16px;
+  background-color: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: $radius-sm;
+  transition: all $duration-fast ease;
+  text-decoration: none;
+
+  &:hover:not(.placeholderChannel) {
+    border-color: $color-red;
+    background-color: #202020;
+    transform: translateX(4px);
+
+    .channelIconBox {
+      background-color: $color-red;
+      color: #ffffff;
+    }
+
+    .channelAction {
+      color: $color-red;
+    }
+  }
+}
+
+.placeholderChannel {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.channelIconBox {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-sm;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: $color-red;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all $duration-fast ease;
+}
+
+.channelMeta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.channelName {
+  font-family: $font-heading;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: $color-white;
+}
+
+.channelVal {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: #888888;
+}
+
+.channelAction {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: #666666;
+  transition: color $duration-fast ease;
+}
+
+.placeholderTag {
+  font-family: $font-mono;
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+  color: #777777;
+  background-color: #222222;
+  padding: 3px 6px;
+  border-radius: $radius-sm;
+}
+
+// Quote Card
+.quoteCard {
+  padding: $space-lg;
+  background-color: rgba(215, 25, 45, 0.06);
+  border-left: 3px solid $color-red;
+  border-radius: $radius-sm;
+}
+
+.quoteText {
+  font-family: $font-heading;
+  font-size: 1rem;
+  font-weight: 600;
+  color: $color-white;
+  line-height: 1.45;
+  margin-bottom: 6px;
+}
+
+.quoteSign {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $color-red;
+}

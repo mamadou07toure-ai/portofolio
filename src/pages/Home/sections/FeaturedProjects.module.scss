@@ -1,0 +1,128 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.section {
+  padding-top: $space-section;
+  padding-bottom: $space-section;
+  background-color: #101010;
+  position: relative;
+
+  @include laptop {
+    padding-top: $space-3xl;
+    padding-bottom: $space-3xl;
+  }
+}
+
+.container {
+  @include container;
+}
+
+.header {
+  margin-bottom: $space-3xl;
+
+  @include tablet {
+    margin-bottom: $space-xl;
+  }
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: $space-xs;
+}
+
+.redDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: $color-red;
+}
+
+.monoTag {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: #888888;
+}
+
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: $space-lg;
+
+  @include tablet {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $color-white;
+}
+
+// 3 Major projects: asymmetric grid
+.majorGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-xl;
+  margin-bottom: $space-3xl;
+
+  @include laptop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: $space-lg;
+  }
+}
+
+.majorCardWrapper {
+  width: 100%;
+}
+
+.secondaryHeader {
+  margin-top: $space-2xl;
+  margin-bottom: $space-xl;
+}
+
+.secondaryTitle {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: #777777;
+  display: block;
+  margin-bottom: $space-xs;
+}
+
+.dividerLine {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.secondaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-lg;
+
+  @include laptop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bottomCta {
+  margin-top: $space-3xl;
+  display: flex;
+  justify-content: center;
+}

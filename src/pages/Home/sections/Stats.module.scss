@@ -1,0 +1,116 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.section {
+  padding-top: $space-2xl;
+  padding-bottom: $space-3xl;
+  background-color: #121212;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.container {
+  @include container;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: $space-2xl;
+}
+
+.monoTag {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: $color-red;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  color: $color-white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-lg;
+
+  @include laptop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.statBoxWrapper {
+  height: 100%;
+}
+
+.statBox {
+  height: 100%;
+  padding: $space-xl;
+  background-color: #181818;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: $radius-md;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all $duration-normal $ease-out-expo;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(215, 25, 45, 0.4);
+    background-color: #1d1d1d;
+
+    .accentLine {
+      width: 48px;
+      background-color: $color-red;
+    }
+  }
+}
+
+.valueRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.value {
+  font-family: $font-heading;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 800;
+  color: $color-white;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.suffix {
+  font-family: $font-heading;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: $color-red;
+}
+
+.accentLine {
+  width: 24px;
+  height: 2px;
+  background-color: #353535;
+  margin-top: $space-sm;
+  margin-bottom: $space-sm;
+  transition: all $duration-fast ease;
+}
+
+.label {
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  color: #999999;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

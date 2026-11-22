@@ -1,0 +1,76 @@
+// ============================================================
+// THE CREATIVE ARCHITECT — RED EDITION
+// Design Tokens & Variables
+// ============================================================
+
+// --- Colors ---
+$color-black: #101010;
+$color-black-pure: #080808;
+$color-black-surface: #181818;
+$color-black-elevated: #222222;
+
+$color-red: #D7192D;
+$color-red-dark: #B01525;
+$color-red-light: #FF2E44;
+$color-red-glow: rgba(215, 25, 45, 0.25);
+$color-red-subtle: rgba(215, 25, 45, 0.08);
+
+$color-white: #F5F5F5;
+$color-white-pure: #FFFFFF;
+$color-white-muted: #E0E0E0;
+
+$color-graphite: #353535;
+$color-graphite-light: #4A4A4A;
+$color-graphite-border: rgba(255, 255, 255, 0.08);
+$color-graphite-border-light: rgba(16, 16, 16, 0.1);
+
+$color-text-primary: #F5F5F5;
+$color-text-secondary: #999999;
+$color-text-muted: #666666;
+
+$color-text-dark-primary: #101010;
+$color-text-dark-secondary: #555555;
+$color-text-dark-muted: #888888;
+
+// --- Typography ---
+$font-heading: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+// --- Spacing (8px system) ---
+$space-2xs: 4px;
+$space-xs: 8px;
+$space-sm: 16px;
+$space-md: 24px;
+$space-lg: 32px;
+$space-xl: 48px;
+$space-2xl: 64px;
+$space-3xl: 96px;
+$space-4xl: 128px;
+$space-section: 140px;
+
+// --- Layout & Container ---
+$container-max: 1380px;
+$container-padding-mobile: 20px;
+$container-padding-tablet: 40px;
+$container-padding-desktop: 60px;
+
+// --- Breakpoints ---
+$bp-mobile: 480px;
+$bp-tablet: 768px;
+$bp-laptop: 1024px;
+$bp-desktop: 1280px;
+$bp-wide: 1440px;
+
+// --- Transitions & Easing ---
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+$duration-fast: 0.2s;
+$duration-normal: 0.35s;
+$duration-slow: 0.6s;
+
+// --- Border Radius ---
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 16px;
+$radius-full: 9999px;

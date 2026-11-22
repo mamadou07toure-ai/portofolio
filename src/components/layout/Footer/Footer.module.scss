@@ -1,0 +1,176 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.footer {
+  background-color: #0c0c0c;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: $space-3xl;
+  padding-bottom: $space-xl;
+  position: relative;
+  z-index: 10;
+}
+
+.inner {
+  @include container;
+}
+
+.topRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.2fr 0.8fr;
+  gap: $space-2xl;
+  padding-bottom: $space-2xl;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  @include laptop {
+    grid-template-columns: 1fr 1fr;
+    gap: $space-xl;
+  }
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: $space-lg;
+  }
+}
+
+.brandBlock {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.signatureWrap {
+  display: flex;
+  align-items: baseline;
+  gap: $space-sm;
+}
+
+.monogram {
+  font-family: $font-heading;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: $color-white;
+}
+
+.fullName {
+  font-family: $font-body;
+  font-size: 0.9375rem;
+  color: #777777;
+}
+
+.position {
+  font-size: 0.875rem;
+  color: $color-text-secondary;
+  line-height: 1.5;
+  max-width: 380px;
+}
+
+.slogan {
+  font-family: $font-heading;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: $color-red;
+  margin-top: $space-xs;
+}
+
+.colTitle {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #888888;
+  display: block;
+  margin-bottom: $space-md;
+}
+
+.navLinks,
+.socialList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.link {
+  font-size: 0.9375rem;
+  color: #a0a0a0;
+  transition: color $duration-fast ease;
+
+  &:hover {
+    color: $color-white;
+  }
+}
+
+.socialItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: #a0a0a0;
+  transition: color $duration-fast ease;
+
+  &:hover {
+    color: $color-red;
+  }
+}
+
+.socialItemPlaceholder {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: #555555;
+  font-style: italic;
+}
+
+.actionBlock {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+
+  @include tablet {
+    justify-content: flex-start;
+  }
+}
+
+.scrollTopBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: #888888;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-sm;
+  transition: all $duration-fast ease;
+
+  &:hover {
+    color: $color-red;
+    border-color: $color-red;
+  }
+}
+
+.bottomRow {
+  padding-top: $space-lg;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-md;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.copyright {
+  font-size: 0.8125rem;
+  color: #666666;
+}
+
+.editionTag {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: $color-red;
+}

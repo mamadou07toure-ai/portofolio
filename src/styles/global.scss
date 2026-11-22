@@ -1,0 +1,95 @@
+// ============================================================
+// THE CREATIVE ARCHITECT — RED EDITION
+// Global Stylesheet
+// ============================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'reset';
+@use 'typography';
+@use 'animations';
+
+:root {
+  --color-black: #{$color-black};
+  --color-red: #{$color-red};
+  --color-white: #{$color-white};
+  --color-graphite: #{$color-graphite};
+  --font-heading: #{$font-heading};
+  --font-body: #{$font-body};
+  --font-mono: #{$font-mono};
+}
+
+body {
+  background-color: $color-black;
+  color: $color-text-primary;
+  font-family: $font-body;
+  position: relative;
+  overflow-x: hidden;
+  selection-background-color: $color-red;
+}
+
+::selection {
+  background-color: $color-red;
+  color: #ffffff;
+}
+
+// Global subtle grid background pattern for editorial texture
+.bg-grid-subtle {
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+// Light section variant (the 20% white balance specified in the brief)
+.section-light {
+  background-color: $color-white;
+  color: $color-text-dark-primary;
+
+  h1, h2, h3, h4, h5, h6 {
+    color: $color-text-dark-primary;
+  }
+
+  p {
+    color: $color-text-dark-secondary;
+  }
+
+  .text-mono {
+    color: $color-text-dark-muted;
+  }
+
+  .editorial-line {
+    background: $color-graphite-border-light;
+  }
+}
+
+// Red glow effects
+.glow-red {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, $color-red-glow 0%, transparent 70%);
+    top: -50px;
+    left: -50px;
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(40px);
+  }
+}
+
+// Screen reader only utility for accessibility
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

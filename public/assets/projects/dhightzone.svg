@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgDhight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18181c"/>
+      <stop offset="100%" stop-color="#0f0f12"/>
+    </linearGradient>
+    <filter id="shadowDhight" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" rx="12" fill="url(#bgDhight)"/>
+  <rect x="0" y="0" width="800" height="500" fill="none" stroke="#282830" stroke-width="1"/>
+
+  <text x="30" y="38" font-family="'JetBrains Mono', monospace" font-size="11" fill="#777777" letter-spacing="1">PROJECT // 08 · DIGITAL SERVICES PLATFORM</text>
+  <rect x="630" y="24" width="140" height="24" rx="12" fill="rgba(215, 25, 45, 0.15)" stroke="#D7192D" stroke-width="1"/>
+  <text x="646" y="40" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#F5F5F5">WEB PLATFORM</text>
+
+  <!-- High-end Web Service Portal -->
+  <g filter="url(#shadowDhight)" transform="translate(100, 75)">
+    <rect width="600" height="350" rx="12" fill="#131317" stroke="#2d2d38" stroke-width="1.5"/>
+    
+    <!-- Portal Header -->
+    <rect width="600" height="42" rx="12" fill="#1b1b22"/>
+    <text x="24" y="26" font-family="'Sora', sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">DHight<tspan fill="#D7192D">Zone</tspan></text>
+    <text x="440" y="26" font-family="'JetBrains Mono', monospace" font-size="10" fill="#9999aa">SERVICES PORTAL</text>
+
+    <!-- Services Banner -->
+    <rect x="24" y="60" width="552" height="100" rx="8" fill="#1e1e28"/>
+    <text x="44" y="94" font-family="'Sora', sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Solutions Numériques &amp; Ingénierie Logicielle</text>
+    <text x="44" y="114" font-family="'Inter', sans-serif" font-size="11" fill="#a0a0b8">Conception d'outils modernes, intégration d'API et optimisation des performances.</text>
+    <rect x="44" y="128" width="120" height="22" rx="4" fill="#D7192D"/>
+    <text x="56" y="143" font-family="'Inter', sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">Explorer l'offre →</text>
+
+    <!-- Cards Row -->
+    <g transform="translate(24, 180)">
+      <rect width="170" height="120" rx="6" fill="#181820" stroke="#2c2c38" stroke-width="1"/>
+      <text x="16" y="32" font-family="'Sora', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Développement Web</text>
+      <text x="16" y="50" font-family="'Inter', sans-serif" font-size="9" fill="#88889a">Architecture SPA, SSR et intégration ergonomique.</text>
+      <text x="16" y="95" font-family="'JetBrains Mono', monospace" font-size="9" fill="#D7192D">REACT // VITE</text>
+
+      <g transform="translate(190, 0)">
+        <rect width="170" height="120" rx="6" fill="#181820" stroke="#2c2c38" stroke-width="1"/>
+        <text x="16" y="32" font-family="'Sora', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">API &amp; Backend</text>
+        <text x="16" y="50" font-family="'Inter', sans-serif" font-size="9" fill="#88889a">Conception de points de terminaison sécurisés et rapides.</text>
+        <text x="16" y="95" font-family="'JetBrains Mono', monospace" font-size="9" fill="#D7192D">DJANGO REST</text>
+      </g>
+
+      <g transform="translate(380, 0)">
+        <rect width="172" height="120" rx="6" fill="#181820" stroke="#2c2c38" stroke-width="1"/>
+        <text x="16" y="32" font-family="'Sora', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Accompagnement</text>
+        <text x="16" y="50" font-family="'Inter', sans-serif" font-size="9" fill="#88889a">Analyse des besoins et suivi technique de projets.</text>
+        <text x="16" y="95" font-family="'JetBrains Mono', monospace" font-size="9" fill="#D7192D">CONSULTING</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Stack Footer -->
+  <g transform="translate(30, 465)">
+    <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="9" fill="#888888">STACK :</text>
+    <text x="50" y="0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#D7192D">REACT &amp; JAVASCRIPT</text>
+    <text x="180" y="0" font-family="'JetBrains Mono', monospace" font-size="9" fill="#555555">·</text>
+    <text x="190" y="0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#F5F5F5">PYTHON / DJANGO REST</text>
+    <text x="350" y="0" font-family="'JetBrains Mono', monospace" font-size="9" fill="#555555">·</text>
+    <text x="360" y="0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#F5F5F5">SCSS</text>
+  </g>
+</svg>

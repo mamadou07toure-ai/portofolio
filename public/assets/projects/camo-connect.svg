@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgCamo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#19191d"/>
+      <stop offset="100%" stop-color="#0e0e11"/>
+    </linearGradient>
+    <filter id="shadowCamo" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" rx="12" fill="url(#bgCamo)"/>
+  <rect x="0" y="0" width="800" height="500" fill="none" stroke="#25252c" stroke-width="1"/>
+
+  <text x="30" y="38" font-family="'JetBrains Mono', monospace" font-size="11" fill="#777777" letter-spacing="1">PROJECT // 07 · MOBILE COMMUNITY PLATFORM</text>
+  <rect x="630" y="24" width="140" height="24" rx="12" fill="rgba(215, 25, 45, 0.15)" stroke="#D7192D" stroke-width="1"/>
+  <text x="646" y="40" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#F5F5F5">MOBILE NETWORK</text>
+
+  <!-- Mobile Dual Screen Experience -->
+  <g filter="url(#shadowCamo)" transform="translate(180, 75)">
+    <!-- Phone 1 (Feed) -->
+    <rect width="210" height="350" rx="28" fill="#121216" stroke="#32323e" stroke-width="2.5"/>
+    <rect x="75" y="10" width="60" height="12" rx="6" fill="#000000"/>
+    <rect x="8" y="28" width="194" height="310" rx="20" fill="#16161c"/>
+    <text x="24" y="54" font-family="'Sora', sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">CAMO <tspan fill="#D7192D">Connect</tspan></text>
+    
+    <!-- Feed Card 1 -->
+    <rect x="18" y="70" width="174" height="110" rx="8" fill="#202028"/>
+    <circle cx="34" cy="88" r="10" fill="#D7192D"/>
+    <text x="50" y="92" font-family="'Sora', sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">Mamadou T.</text>
+    <text x="24" y="118" font-family="'Inter', sans-serif" font-size="8.5" fill="#a0a0b0">Session de partage tech sur l'architecture backend REST &amp; Docker.</text>
+    <rect x="24" y="145" width="60" height="18" rx="4" fill="#D7192D"/>
+    <text x="32" y="157" font-family="'Inter', sans-serif" font-size="7.5" font-weight="700" fill="#FFFFFF">Participer</text>
+
+    <!-- Feed Card 2 -->
+    <rect x="18" y="190" width="174" height="100" rx="8" fill="#202028"/>
+    <circle cx="34" cy="208" r="10" fill="#3182ce"/>
+    <text x="50" y="212" font-family="'Sora', sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">Groupe Dev Guinea</text>
+    <text x="24" y="238" font-family="'Inter', sans-serif" font-size="8.5" fill="#a0a0b0">Nouvelle opportunité de projet collaboratif en développement mobile.</text>
+
+    <!-- Phone 2 (Chat & Network) -->
+    <g transform="translate(230, 20)">
+      <rect width="210" height="330" rx="28" fill="#121216" stroke="#32323e" stroke-width="2.5"/>
+      <rect x="75" y="10" width="60" height="12" rx="6" fill="#000000"/>
+      <rect x="8" y="28" width="194" height="290" rx="20" fill="#16161c"/>
+      <text x="24" y="54" font-family="'Sora', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Messagerie Directe</text>
+      
+      <!-- Chat Bubble -->
+      <rect x="18" y="70" width="140" height="36" rx="8" fill="#242430"/>
+      <text x="26" y="86" font-family="'Inter', sans-serif" font-size="8" fill="#e0e0e0">Projet validé pour la</text>
+      <text x="26" y="98" font-family="'Inter', sans-serif" font-size="8" fill="#e0e0e0">phase de test mobile !</text>
+      
+      <rect x="42" y="118" width="150" height="36" rx="8" fill="#D7192D"/>
+      <text x="50" y="134" font-family="'Inter', sans-serif" font-size="8" font-weight="600" fill="#FFFFFF">Superbe ! Déploiement</text>
+      <text x="50" y="146" font-family="'Inter', sans-serif" font-size="8" font-weight="600" fill="#FFFFFF">prévu ce soir.</text>
+    </g>
+  </g>
+
+  <!-- Stack Footer -->
+  <g transform="translate(30, 465)">
+    <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="9" fill="#888888">STACK :</text>
+    <text x="50" y="0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#D7192D">REACT NATIVE</text>
+    <text x="145" y="0" font-family="'JetBrains Mono', monospace" font-size="9" fill="#555555">·</text>
+    <text x="155" y="0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#F5F5F5">NODE.JS</text>
+    <text x="215" y="0" font-family="'JetBrains Mono', monospace" font-size="9" fill="#555555">·</text>
+    <text x="225" y="0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#F5F5F5">POSTGRESQL</text>
+  </g>
+</svg>

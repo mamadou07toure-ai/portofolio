@@ -1,0 +1,144 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.section {
+  padding-top: $space-section;
+  padding-bottom: $space-section;
+  background-color: #101010;
+
+  @include laptop {
+    padding-top: $space-3xl;
+    padding-bottom: $space-3xl;
+  }
+}
+
+.container {
+  @include container;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: $space-lg;
+  margin-bottom: $space-3xl;
+
+  @include tablet {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: $space-xl;
+  }
+}
+
+.monoTag {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: #888888;
+  display: block;
+  margin-bottom: $space-xs;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  font-weight: 800;
+  color: $color-white;
+}
+
+.milestonesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-lg;
+
+  @include laptop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cardWrapper {
+  height: 100%;
+}
+
+.milestoneCard {
+  height: 100%;
+  padding: $space-xl;
+  background-color: #151515;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: $radius-md;
+  display: flex;
+  flex-direction: column;
+  transition: all $duration-normal $ease-out-expo;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    background-color: $color-red;
+    transition: height $duration-normal $ease-out-expo;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(215, 25, 45, 0.3);
+    background-color: #181818;
+
+    &::before {
+      height: 100%;
+    }
+  }
+
+  @include tablet {
+    padding: $space-lg;
+  }
+}
+
+.badgeRow {
+  margin-bottom: $space-md;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: $radius-sm;
+  background-color: rgba(215, 25, 45, 0.12);
+  color: #ff5e70;
+  border: 1px solid rgba(215, 25, 45, 0.25);
+  font-weight: 600;
+}
+
+.cardTitle {
+  font-family: $font-heading;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: $color-white;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.teamText {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $color-red;
+  margin-bottom: $space-md;
+}
+
+.description {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #888888;
+}

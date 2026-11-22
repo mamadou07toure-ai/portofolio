@@ -1,0 +1,223 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #0d0d0d;
+  background-image: radial-gradient(
+    circle at 80% 20%,
+    rgba(215, 25, 45, 0.12) 0%,
+    transparent 50%
+  );
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  overflow-y: auto;
+}
+
+.inner {
+  @include container;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: $space-3xl;
+  padding-top: 100px;
+  padding-bottom: 60px;
+  align-items: center;
+
+  @include laptop {
+    grid-template-columns: 1fr;
+    gap: $space-xl;
+    padding-top: 90px;
+  }
+}
+
+// Left info column
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xl;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding-right: $space-2xl;
+
+  @include laptop {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-right: 0;
+    padding-bottom: $space-lg;
+    display: none; // Keep screen clean on mobile
+  }
+}
+
+.monogramBig {
+  font-family: $font-heading;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: $color-white;
+}
+
+.positionText {
+  font-size: 0.9375rem;
+  color: $color-text-secondary;
+  margin-top: $space-xs;
+  line-height: 1.5;
+}
+
+.quoteBox {
+  padding-left: $space-md;
+  border-left: 2px solid $color-red;
+}
+
+.quoteTag {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $color-red;
+  letter-spacing: 0.1em;
+}
+
+.quoteText {
+  font-family: $font-heading;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: $color-white;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.contactBlock {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.monoHeading {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: #666666;
+}
+
+.statusText {
+  font-size: 0.875rem;
+  color: #c0c0c0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #38a169;
+}
+
+.socialRow {
+  display: flex;
+  gap: $space-md;
+  margin-top: $space-xs;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  color: #999999;
+  transition: color $duration-fast ease;
+
+  &:hover {
+    color: $color-red;
+  }
+}
+
+// Right navigation column
+.navCol {
+  width: 100%;
+}
+
+.menuList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.menuItem {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.menuLink {
+  display: flex;
+  align-items: center;
+  padding: $space-sm 0;
+  text-decoration: none;
+  transition: all $duration-normal $ease-out-expo;
+  gap: $space-lg;
+
+  &:hover {
+    padding-left: $space-sm;
+
+    .linkLabel {
+      color: $color-red;
+      transform: translateX(4px);
+    }
+
+    .linkNumber {
+      color: $color-red;
+    }
+
+    .linkArrow {
+      opacity: 1;
+      transform: translateX(0);
+      color: $color-red;
+    }
+  }
+
+  &.active {
+    .linkLabel {
+      color: $color-white;
+    }
+    .linkNumber {
+      color: $color-red;
+    }
+    .linkArrow {
+      opacity: 1;
+      color: $color-red;
+      transform: translateX(0);
+    }
+  }
+}
+
+.linkNumber {
+  font-family: $font-mono;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #555555;
+  transition: color $duration-fast ease;
+}
+
+.linkLabel {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #cccccc;
+  flex: 1;
+  transition: all $duration-normal $ease-out-expo;
+}
+
+.linkArrow {
+  opacity: 0;
+  transform: translateX(-16px);
+  transition: all $duration-normal $ease-out-expo;
+  color: #666666;
+
+  @include mobile {
+    display: none;
+  }
+}

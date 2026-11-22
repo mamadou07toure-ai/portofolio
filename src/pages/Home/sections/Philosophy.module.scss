@@ -1,0 +1,112 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.section {
+  padding-top: $space-section;
+  padding-bottom: $space-section;
+  background-color: #0d0d0d;
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(215, 25, 45, 0.06) 0%,
+    transparent 60%
+  );
+  text-align: center;
+
+  @include laptop {
+    padding-top: $space-3xl;
+    padding-bottom: $space-3xl;
+  }
+}
+
+.container {
+  @include container;
+  max-width: 1040px;
+}
+
+.badgeWrap {
+  margin-bottom: $space-lg;
+}
+
+.monoTag {
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  color: $color-red;
+}
+
+.quote {
+  font-family: $font-heading;
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: $color-white;
+  margin-bottom: $space-3xl;
+
+  @include tablet {
+    margin-bottom: $space-2xl;
+  }
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-md;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stepCol {
+  height: 100%;
+}
+
+.stepBox {
+  padding: $space-lg $space-md;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: $radius-sm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-xs;
+  transition: all $duration-normal $ease-out-expo;
+
+  &:hover {
+    border-color: $color-red;
+    background-color: rgba(215, 25, 45, 0.08);
+
+    .stepLine {
+      width: 40px;
+      background-color: $color-red;
+    }
+    .stepTitle {
+      color: $color-white;
+    }
+  }
+}
+
+.stepIndex {
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: $color-red;
+}
+
+.stepLine {
+  width: 20px;
+  height: 1px;
+  background-color: #444444;
+  transition: all $duration-fast ease;
+}
+
+.stepTitle {
+  font-family: $font-heading;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #c0c0c0;
+}

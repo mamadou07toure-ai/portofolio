@@ -1,0 +1,73 @@
+// ============================================================
+// Typography System — Sora + Inter + JetBrains Mono
+// ============================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-heading;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: $color-text-primary;
+}
+
+body,
+p {
+  font-family: $font-body;
+  font-weight: 400;
+  color: $color-text-secondary;
+}
+
+// Display Titles (Hero)
+.display-hero {
+  font-family: $font-heading;
+  font-size: clamp(2.5rem, 6.5vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+// Section Titles
+.display-section {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+// Subsection Titles
+.display-sub {
+  font-family: $font-heading;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+// Lead paragraphs
+.text-lead {
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  line-height: 1.6;
+  color: $color-text-primary;
+}
+
+// Monospace Annotations
+.text-mono {
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+// Red Accent Highlight
+.text-red {
+  color: $color-red;
+}

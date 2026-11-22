@@ -1,0 +1,553 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.page {
+  background-color: #101010;
+  min-height: 100vh;
+}
+
+.heroHeader {
+  padding-top: 150px;
+  padding-bottom: $space-3xl;
+  background-color: #121212;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  @include laptop {
+    padding-top: 120px;
+    padding-bottom: $space-2xl;
+  }
+}
+
+.container {
+  @include container;
+}
+
+.monoTag {
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  color: $color-red;
+  display: block;
+  margin-bottom: $space-xs;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: $color-white;
+  margin-bottom: $space-sm;
+}
+
+.subtitle {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  color: #999999;
+  max-width: 720px;
+  line-height: 1.6;
+  margin-bottom: $space-lg;
+}
+
+.actionRow {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+}
+
+.sectionMono {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: $color-red;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.sectionTitle {
+  font-family: $font-heading;
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  color: $color-white;
+  margin-bottom: $space-xl;
+}
+
+// Section 1: Story
+.storySection {
+  padding-top: $space-section;
+  padding-bottom: $space-section;
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: $space-3xl;
+  align-items: center;
+
+  @include laptop {
+    grid-template-columns: 1fr;
+    gap: $space-2xl;
+  }
+}
+
+.storyTextCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.leadParagraph {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #e0e0e0;
+  margin-bottom: $space-md;
+  font-weight: 500;
+}
+
+.bodyParagraph {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #888888;
+}
+
+.storyVisualCol {
+  display: flex;
+  justify-content: center;
+}
+
+.visualCard {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 3 / 4;
+  background-color: #181818;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-md;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+.visualImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.visualBadge {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  padding: 10px 14px;
+  background-color: rgba(16, 16, 16, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-sm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.visualLabel {
+  font-family: $font-heading;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: $color-red;
+}
+
+.visualStatus {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  color: #999999;
+}
+
+// Section 2: Academic
+.academicSection {
+  padding-bottom: $space-section;
+}
+
+.academicCard {
+  background-color: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: $radius-md;
+  padding: $space-2xl;
+  display: flex;
+  gap: $space-2xl;
+  align-items: flex-start;
+
+  @include tablet {
+    flex-direction: column;
+    padding: $space-lg;
+    gap: $space-md;
+  }
+}
+
+.academicIconBox {
+  width: 64px;
+  height: 64px;
+  border-radius: $radius-sm;
+  background-color: rgba(215, 25, 45, 0.12);
+  color: $color-red;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.academicContent {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.academicTop {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+}
+
+.periodTag {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: $color-red;
+  font-weight: 700;
+}
+
+.statusPill {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  color: #38a169;
+}
+
+.degreeTitle {
+  font-family: $font-heading;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $color-white;
+}
+
+.universityName {
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  color: #aaaaaa;
+  margin-bottom: $space-xs;
+}
+
+.academicDesc {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #777777;
+}
+
+// Section 3: Vision (20% white balance section)
+.visionSection {
+  padding-bottom: $space-section;
+}
+
+.visionBox {
+  padding: $space-3xl $space-2xl;
+  background-color: $color-white;
+  color: #101010;
+  border-radius: $radius-md;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .sectionMono {
+    color: $color-red;
+  }
+
+  @include tablet {
+    padding: $space-2xl $space-md;
+  }
+}
+
+.visionTitle {
+  font-family: $font-heading;
+  font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  color: #101010;
+  line-height: 1.35;
+  max-width: 840px;
+  margin-top: $space-sm;
+  margin-bottom: $space-lg;
+}
+
+.visionMeta {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.visionSignature {
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  color: $color-red;
+  font-weight: 700;
+}
+
+.visionSlogan {
+  font-family: $font-heading;
+  font-size: 0.875rem;
+  color: #555555;
+  font-weight: 600;
+}
+
+// Section 4: Certifications
+.certSection {
+  padding-bottom: $space-section;
+}
+
+.certHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: $space-lg;
+  margin-bottom: $space-2xl;
+
+  @include tablet {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.certNotice {
+  font-size: 0.875rem;
+  color: #777777;
+  max-width: 380px;
+}
+
+.certGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-lg;
+
+  @include laptop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.certCardWrapper {
+  height: 100%;
+}
+
+.certCard {
+  height: 100%;
+  padding: $space-xl;
+  background-color: #151515;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: $radius-md;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: all $duration-normal $ease-out-expo;
+
+  &:hover {
+    border-color: $color-red;
+    background-color: #1a1a1a;
+    transform: translateY(-4px);
+
+    .certAction {
+      color: $color-red;
+      transform: translateX(4px);
+    }
+  }
+}
+
+.certTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $space-md;
+}
+
+.certIcon {
+  color: $color-red;
+}
+
+.certYear {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: #666666;
+}
+
+.certTitle {
+  font-family: $font-heading;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: $color-white;
+  margin-bottom: 4px;
+}
+
+.certIssuer {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $color-red;
+  margin-bottom: $space-sm;
+}
+
+.certDesc {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #888888;
+  flex: 1;
+  margin-bottom: $space-md;
+}
+
+.certAction {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: #777777;
+  transition: all $duration-fast ease;
+  display: inline-block;
+}
+
+// Section 5: Interests
+.interestsSection {
+  padding-bottom: $space-section;
+}
+
+.interestsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-lg;
+
+  @include laptop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.interestCard {
+  height: 100%;
+  padding: $space-lg;
+  background-color: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: $radius-md;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  transition: all $duration-fast ease;
+
+  &:hover {
+    border-color: rgba(215, 25, 45, 0.3);
+    background-color: #181818;
+  }
+}
+
+.interestIcon {
+  color: $color-red;
+  margin-bottom: 6px;
+}
+
+.interestTitle {
+  font-family: $font-heading;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: $color-white;
+}
+
+.interestDesc {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #888888;
+}
+
+// Modal
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-md;
+}
+
+.modalContent {
+  width: 100%;
+  max-width: 600px;
+  background-color: #181818;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: $radius-md;
+  padding: $space-2xl;
+  position: relative;
+
+  @include mobile {
+    padding: $space-lg;
+  }
+}
+
+.modalClose {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: #888888;
+  transition: color $duration-fast ease;
+
+  &:hover {
+    color: $color-white;
+  }
+}
+
+.modalTag {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: $color-red;
+  display: block;
+  margin-bottom: $space-xs;
+}
+
+.modalTitle {
+  font-family: $font-heading;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: $color-white;
+  margin-bottom: 6px;
+}
+
+.modalIssuer {
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  color: #aaaaaa;
+  margin-bottom: $space-lg;
+}
+
+.modalPlaceholder {
+  padding: $space-2xl;
+  background-color: #121212;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: $radius-sm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-xs;
+
+  p {
+    font-weight: 600;
+    color: #e0e0e0;
+  }
+
+  span {
+    font-size: 0.75rem;
+    color: #666666;
+  }
+}
+
+.modalIcon {
+  color: $color-red;
+  margin-bottom: $space-xs;
+}

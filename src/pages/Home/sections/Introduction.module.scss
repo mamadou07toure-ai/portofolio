@@ -1,0 +1,115 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.introSection {
+  background-color: $color-white;
+  color: $color-text-dark-primary;
+  padding-top: $space-section;
+  padding-bottom: $space-section;
+  position: relative;
+  z-index: 5;
+
+  @include laptop {
+    padding-top: $space-3xl;
+    padding-bottom: $space-3xl;
+  }
+}
+
+.container {
+  @include container;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  margin-bottom: $space-xl;
+}
+
+.redLine {
+  width: 32px;
+  height: 2px;
+  background-color: $color-red;
+}
+
+.monoTag {
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  color: $color-red;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: $space-3xl;
+  align-items: flex-start;
+
+  @include laptop {
+    grid-template-columns: 1fr;
+    gap: $space-2xl;
+  }
+}
+
+.headline {
+  font-family: $font-heading;
+  font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #101010;
+}
+
+.narrativeCol {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.paragraphLead {
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+  line-height: 1.7;
+  color: #222222;
+  font-weight: 500;
+}
+
+.paragraphSecondary {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #555555;
+}
+
+.signatureBox {
+  margin-top: $space-sm;
+  padding: $space-lg;
+  background-color: #eaeaea;
+  border-left: 3px solid $color-red;
+  border-radius: $radius-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.signatureTag {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: #777777;
+}
+
+.signatureText {
+  font-family: $font-heading;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #101010;
+  line-height: 1.4;
+}
+
+.authorTag {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $color-red;
+  font-weight: 600;
+}

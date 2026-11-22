@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgBanana" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#181c16"/>
+      <stop offset="100%" stop-color="#0f120e"/>
+    </linearGradient>
+    <filter id="shadowBanana" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" rx="12" fill="url(#bgBanana)"/>
+  <rect x="0" y="0" width="800" height="500" fill="none" stroke="#253022" stroke-width="1"/>
+
+  <text x="30" y="38" font-family="'JetBrains Mono', monospace" font-size="11" fill="#777777" letter-spacing="1">PROJECT // 04 · AGRITECH &amp; COMPUTER VISION</text>
+  <rect x="630" y="24" width="140" height="24" rx="12" fill="rgba(72, 187, 120, 0.15)" stroke="#48BB78" stroke-width="1"/>
+  <text x="646" y="40" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#48BB78">AI DIAGNOSTIC</text>
+
+  <!-- Agritech Vision Scanner Viewport -->
+  <g filter="url(#shadowBanana)" transform="translate(140, 75)">
+    <rect width="520" height="350" rx="14" fill="#131713" stroke="#2d3829" stroke-width="1.5"/>
+    
+    <!-- Top Scanning Bar -->
+    <rect width="520" height="36" rx="14" fill="#192019"/>
+    <circle cx="20" cy="18" r="4" fill="#48BB78"/>
+    <text x="36" y="22" font-family="'JetBrains Mono', monospace" font-size="10" fill="#a0aec0">CAMERA SENSOR // REALTIME CROP SCANNER v1.2</text>
+    <text x="430" y="22" font-family="'JetBrains Mono', monospace" font-size="10" fill="#D7192D">FPS: 45 · LATENCY: 22ms</text>
+
+    <!-- Simulated Plant Leaf with AI Detection Overlay -->
+    <g transform="translate(40, 50)">
+      <rect width="440" height="220" rx="8" fill="#1b241b"/>
+      
+      <!-- Leaf Path Graphic -->
+      <path d="M60 170 Q 180 50, 380 90 Q 240 210, 60 170 Z" fill="#2d422b" stroke="#3b5738" stroke-width="2"/>
+      <path d="M70 165 Q 220 120, 370 95" stroke="#486a45" stroke-width="2" fill="none"/>
+      
+      <!-- AI Bounding Box & Pathology Tag -->
+      <rect x="180" y="80" width="140" height="90" rx="4" fill="none" stroke="#D7192D" stroke-width="2" stroke-dasharray="4 2"/>
+      <!-- Crosshairs -->
+      <line x1="250" y1="70" x2="250" y2="180" stroke="rgba(215, 25, 45, 0.4)" stroke-width="1"/>
+      <line x1="170" y1="125" x2="330" y2="125" stroke="rgba(215, 25, 45, 0.4)" stroke-width="1"/>
+
+      <!-- Tag Badge -->
+      <rect x="180" y="58" width="160" height="20" rx="3" fill="#D7192D"/>
+      <text x="188" y="72" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#FFFFFF">SIGATOKA BLACK · 94.8%</text>
+
+      <!-- Target Coordinates Overlay -->
+      <text x="185" y="100" font-family="'JetBrains Mono', monospace" font-size="8" fill="#ff8c94">LOC: [x:184, y:82, w:140, h:90]</text>
+    </g>
+
+    <!-- Bottom Diagnosis Recommendation Panel -->
+    <g transform="translate(40, 280)">
+      <rect width="440" height="50" rx="6" fill="#1b211a" stroke="#2b3628" stroke-width="1"/>
+      <text x="16" y="20" font-family="'Sora', sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Prescription Recommandée :</text>
+      <text x="16" y="36" font-family="'Inter', sans-serif" font-size="9.5" fill="#a0aec0">Traitement fongique préventif + effeuillage ciblé des plants contaminés sous 48h.</text>
+      <rect x="350" y="14" width="76" height="22" rx="4" fill="#48BB78"/>
+      <text x="362" y="29" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" fill="#101010">EXPORTER</text>
+    </g>
+  </g>
+
+  <!-- Stack Footer -->
+  <g transform="translate(30, 465)">
+    <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="9" fill="#888888">STACK :</text>
+    <text x="50" y="0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#D7192D">PYTHON &amp; MACHINE LEARNING</text>
+    <text x="215" y="0" font-family="'JetBrains Mono', monospace" font-size="9" fill="#555555">·</text>
+    <text x="225" y="0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#F5F5F5">COMPUTER VISION</text>
+    <text x="335" y="0" font-family="'JetBrains Mono', monospace" font-size="9" fill="#555555">·</text>
+    <text x="345" y="0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#F5F5F5">REACT NATIVE</text>
+  </g>
+</svg>
