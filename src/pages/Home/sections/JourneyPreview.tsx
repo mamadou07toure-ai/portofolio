@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { ArrowRight, Award, GraduationCap, Briefcase, Rocket } from 'lucide-react';
 import { keyMilestones } from '@/data/timeline';
 import { Button } from '@/components/ui/Button/Button';

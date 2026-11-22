@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Award, GraduationCap, Rocket, CheckCircle2, Clock } from 'lucide-react';
 import { timelineEvents, keyMilestones } from '@/data/timeline';
 import { ScrollReveal } from '@/components/animations/ScrollReveal/ScrollReveal';

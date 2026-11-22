@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Download, GraduationCap, Compass, ShieldCheck, Cpu, Lightbulb, Rocket, X } from 'lucide-react';
 import { personalInfo, aboutTexts } from '@/data/personal';
 import { Button } from '@/components/ui/Button/Button';
@@ -84,8 +84,8 @@ export const About: React.FC = () => {
             <ScrollReveal direction="left" delay={0.2} className={styles.storyVisualCol}>
               <div className={styles.visualCard}>
                 <img
-                  src="/assets/profile/portrait.svg"
-                  alt="Mamadou Touré"
+                  src="/assets/profile/portrait.jpg"
+                  alt="Portrait officiel de Mamadou Touré"
                   className={styles.visualImage}
                   width="600"
                   height="800"

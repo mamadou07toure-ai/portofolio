@@ -43,7 +43,7 @@
 
 .title {
   font-family: $font-heading;
-  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
   font-weight: 800;
   color: $color-white;
 }
@@ -168,4 +168,76 @@
   background-color: $color-red;
   margin-top: 6px;
   flex-shrink: 0;
+}
+
+// Tech strip
+.techStripWrapper {
+  margin-top: $space-2xl;
+  width: 100%;
+}
+
+.techStrip {
+  background-color: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: $radius-md;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: $space-lg;
+
+  @include laptop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-md;
+  }
+}
+
+.stripTitle {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: $color-red;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.stripLogos {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  flex-wrap: wrap;
+}
+
+.stripItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 6px 12px;
+  border-radius: $radius-sm;
+  transition: all $duration-fast ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(215, 25, 45, 0.35);
+    transform: translateY(-1px);
+  }
+}
+
+.stripLogoIcon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  svg {
+    display: block;
+  }
+}
+
+.stripItemName {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: #cccccc;
+  font-weight: 500;
 }

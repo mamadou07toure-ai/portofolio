@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { contactTexts } from '@/data/personal';
 import { ContactFormData, FormStatus } from '@/types';

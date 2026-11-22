@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { ArrowRight, Send } from 'lucide-react';
 import { homeTexts } from '@/data/personal';
 import { Button } from '@/components/ui/Button/Button';

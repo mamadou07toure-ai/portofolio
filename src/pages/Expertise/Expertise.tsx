@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import {
   Code2,
   Cpu,
@@ -10,6 +10,7 @@ import {
   GitBranch,
 } from 'lucide-react';
 import { expertiseDomains, technologies } from '@/data/expertise';
+import { renderTechLogo } from '@/components/ui/TechLogos';
 import { ScrollReveal } from '@/components/animations/ScrollReveal/ScrollReveal';
 import styles from './Expertise.module.scss';
 
@@ -137,8 +138,13 @@ export const Expertise: React.FC = () => {
               <div className={styles.techGrid}>
                 {frontendMobile.map((t) => (
                   <div key={t.name} className={styles.techCard}>
-                    <span className={styles.techBadge}>CORE</span>
-                    <h4 className={styles.techName}>{t.name}</h4>
+                    <div className={styles.techLogoBox}>
+                      {renderTechLogo(t.name, 36)}
+                    </div>
+                    <div className={styles.techCardContent}>
+                      <span className={styles.techBadge}>CORE</span>
+                      <h4 className={styles.techName}>{t.name}</h4>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -153,8 +159,13 @@ export const Expertise: React.FC = () => {
               <div className={styles.techGrid}>
                 {backendFrameworks.map((t) => (
                   <div key={t.name} className={styles.techCard}>
-                    <span className={styles.techBadge}>SERVER</span>
-                    <h4 className={styles.techName}>{t.name}</h4>
+                    <div className={styles.techLogoBox}>
+                      {renderTechLogo(t.name, 36)}
+                    </div>
+                    <div className={styles.techCardContent}>
+                      <span className={styles.techBadge}>SERVER</span>
+                      <h4 className={styles.techName}>{t.name}</h4>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -169,8 +180,13 @@ export const Expertise: React.FC = () => {
               <div className={styles.techGrid}>
                 {databasesAI.map((t) => (
                   <div key={t.name} className={styles.techCard}>
-                    <span className={styles.techBadge}>DATA/AI</span>
-                    <h4 className={styles.techName}>{t.name}</h4>
+                    <div className={styles.techLogoBox}>
+                      {renderTechLogo(t.name, 36)}
+                    </div>
+                    <div className={styles.techCardContent}>
+                      <span className={styles.techBadge}>DATA/AI</span>
+                      <h4 className={styles.techName}>{t.name}</h4>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -185,8 +201,13 @@ export const Expertise: React.FC = () => {
               <div className={styles.techGrid}>
                 {devopsTools.map((t) => (
                   <div key={t.name} className={styles.techCard}>
-                    <span className={styles.techBadge}>DEVOPS</span>
-                    <h4 className={styles.techName}>{t.name}</h4>
+                    <div className={styles.techLogoBox}>
+                      {renderTechLogo(t.name, 36)}
+                    </div>
+                    <div className={styles.techCardContent}>
+                      <span className={styles.techBadge}>DEVOPS</span>
+                      <h4 className={styles.techName}>{t.name}</h4>
+                    </div>
                   </div>
                 ))}
               </div>

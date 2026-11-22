@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { projects, projectCategories } from '@/data/projects';
 import { ProjectCategory } from '@/types';
 import { ProjectCard } from '@/components/ui/ProjectCard/ProjectCard';

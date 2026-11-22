@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { ArrowRight, Download, Send, Sparkles } from 'lucide-react';
 import { personalInfo, homeTexts } from '@/data/personal';
 import { Button } from '@/components/ui/Button/Button';
@@ -74,10 +74,9 @@ export const Hero: React.FC = () => {
         <div className={styles.portraitWrapper}>
           <ScrollReveal direction="left" delay={0.3} className={styles.revealBox}>
             <div className={styles.portraitFrame}>
-              <div className={styles.imageOverlay} />
               <img
-                src="/assets/profile/portrait.svg"
-                alt="Portrait éditorial de Mamadou Touré"
+                src="/assets/profile/portrait.jpg"
+                alt="Portrait professionnel de Mamadou Touré"
                 className={styles.portraitImg}
                 width="600"
                 height="800"
@@ -91,7 +90,7 @@ export const Hero: React.FC = () => {
 
               {/* Editorial Tag Bottom */}
               <div className={styles.portraitBadge}>
-                <span className={styles.badgeLabel}>SIGNATURE GRAPHIQUE</span>
+                <span className={styles.badgeLabel}>MAMADOU TOURÉ</span>
                 <span className={styles.badgeName}>M.TOURE</span>
               </div>
             </div>

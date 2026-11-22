@@ -165,14 +165,27 @@
 }
 
 .techPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-family: $font-mono;
   font-size: 0.6875rem;
-  color: #a0a0a0;
-  background-color: #1e1e1e;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #c0c0c0;
+  background-color: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 3px 8px;
   border-radius: $radius-sm;
   letter-spacing: 0.02em;
+}
+
+.techPillIcon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  svg {
+    display: block;
+  }
 }
 
 .techPillMore {

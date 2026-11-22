@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { projects } from '@/data/projects';
 import { ProjectCard } from '@/components/ui/ProjectCard/ProjectCard';

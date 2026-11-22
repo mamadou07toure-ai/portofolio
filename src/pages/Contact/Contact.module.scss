@@ -33,7 +33,7 @@
 
 .title {
   font-family: $font-heading;
-  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   color: $color-white;
@@ -41,7 +41,7 @@
 }
 
 .subtitle {
-  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
   color: #999999;
   max-width: 720px;
   line-height: 1.6;

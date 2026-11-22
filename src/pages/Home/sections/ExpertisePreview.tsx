@@ -1,6 +1,7 @@
-﻿import React from 'react';
+import React from 'react';
 import { ArrowRight, Code2, Cpu, Layers, Rocket } from 'lucide-react';
 import { expertiseDomains } from '@/data/expertise';
+import { renderTechLogo } from '@/components/ui/TechLogos';
 import { Button } from '@/components/ui/Button/Button';
 import { ScrollReveal } from '@/components/animations/ScrollReveal/ScrollReveal';
 import styles from './ExpertisePreview.module.scss';
@@ -76,6 +77,30 @@ export const ExpertisePreview: React.FC = () => {
             </ScrollReveal>
           ))}
         </div>
+
+        {/* Featured Real Tech Logos Strip */}
+        <ScrollReveal direction="up" delay={0.3} className={styles.techStripWrapper}>
+          <div className={styles.techStrip}>
+            <span className={styles.stripTitle}>ÉCOSYSTÈME MAÎTRISÉ //</span>
+            <div className={styles.stripLogos}>
+              {[
+                { name: 'React', label: 'React' },
+                { name: 'React Native', label: 'React Native' },
+                { name: 'Python', label: 'Python' },
+                { name: 'Django', label: 'Django REST' },
+                { name: 'TypeScript', label: 'TypeScript' },
+                { name: 'PostgreSQL', label: 'PostgreSQL' },
+                { name: 'Docker', label: 'Docker' },
+                { name: 'Machine Learning', label: 'ML / ONNX' },
+              ].map((tech) => (
+                <div key={tech.name} className={styles.stripItem} title={tech.label}>
+                  <span className={styles.stripLogoIcon}>{renderTechLogo(tech.name, 22)}</span>
+                  <span className={styles.stripItemName}>{tech.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

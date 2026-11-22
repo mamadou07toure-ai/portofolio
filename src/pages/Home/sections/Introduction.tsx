@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { homeTexts } from '@/data/personal';
 import { ScrollReveal } from '@/components/animations/ScrollReveal/ScrollReveal';
 import styles from './Introduction.module.scss';

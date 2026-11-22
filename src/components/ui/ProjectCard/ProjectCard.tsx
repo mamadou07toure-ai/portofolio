@@ -3,6 +3,7 @@ import { ExternalLink, ArrowUpRight } from 'lucide-react';
 import { GithubIcon } from '@/components/ui/Icons';
 import { Project } from '@/types';
 import { Tag } from '../Tag/Tag';
+import { renderTechLogo } from '@/components/ui/TechLogos';
 import styles from './ProjectCard.module.scss';
 
 interface ProjectCardProps {
@@ -92,7 +93,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         <div className={styles.techList}>
           {project.technologies.slice(0, 5).map((tech) => (
             <span key={tech} className={styles.techPill}>
-              {tech}
+              <span className={styles.techPillIcon}>{renderTechLogo(tech, 13)}</span>
+              <span>{tech}</span>
             </span>
           ))}
           {project.technologies.length > 5 && (
