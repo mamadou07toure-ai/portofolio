@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="100%" height="100%">
+  <defs>
+    <linearGradient id="piGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff334b"/>
+      <stop offset="100%" stop-color="#D7192D"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="120" rx="8" fill="#141414"/>
+  <circle cx="100" cy="60" r="35" fill="none" stroke="rgba(215,25,45,0.2)" stroke-dasharray="4 4"/>
+  <circle cx="100" cy="60" r="22" fill="none" stroke="rgba(255,255,255,0.15)"/>
+  <circle cx="100" cy="60" r="10" fill="url(#piGrad)"/>
+  <line x1="60" y1="60" x2="140" y2="60" stroke="#D7192D" stroke-width="1.5" stroke-dasharray="2 3"/>
+  <line x1="100" y1="20" x2="100" y2="100" stroke="#D7192D" stroke-width="1.5" stroke-dasharray="2 3"/>
+</svg>

@@ -21,17 +21,32 @@ export const Philosophy: React.FC = () => {
 
         {/* 4 Steps of Approach */}
         <div className={styles.stepsGrid}>
-          {homeTexts.philosophy.approach.map((step, index) => (
+          {[
+            { step: 'Imaginer.', img: '/assets/illustrations/philosophy-imaginer.svg' },
+            { step: 'Comprendre.', img: '/assets/illustrations/philosophy-comprendre.svg' },
+            { step: 'Concevoir.', img: '/assets/illustrations/philosophy-concevoir.svg' },
+            { step: 'Faire évoluer.', img: '/assets/illustrations/philosophy-evoluer.svg' },
+          ].map((item, index) => (
             <ScrollReveal
-              key={step}
+              key={item.step}
               direction="up"
               delay={0.1 * (index + 1)}
               className={styles.stepCol}
             >
               <div className={styles.stepBox}>
+                <div className={styles.stepArtWrap}>
+                  <img
+                    src={item.img}
+                    alt={item.step}
+                    className={styles.stepArt}
+                    width="160"
+                    height="90"
+                    loading="lazy"
+                  />
+                </div>
                 <span className={styles.stepIndex}>0{index + 1}</span>
                 <span className={styles.stepLine} />
-                <h3 className={styles.stepTitle}>{step}</h3>
+                <h3 className={styles.stepTitle}>{item.step}</h3>
               </div>
             </ScrollReveal>
           ))}

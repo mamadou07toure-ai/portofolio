@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="100%" height="100%">
+  <defs>
+    <linearGradient id="pconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff334b"/>
+      <stop offset="100%" stop-color="#D7192D"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="120" rx="8" fill="#141414"/>
+  <!-- Isometric Cube Architecture Wireframe -->
+  <g transform="translate(100, 60)">
+    <polygon points="0,-25 25,-12 0,0 -25,-12" fill="#202020" stroke="url(#pconGrad)" stroke-width="1.5"/>
+    <polygon points="-25,-12 0,0 0,25 -25,12" fill="#181818" stroke="#D7192D" stroke-width="1.5"/>
+    <polygon points="0,0 25,-12 25,12 0,25" fill="#121212" stroke="#D7192D" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="3" fill="#ffffff"/>
+  </g>
+</svg>

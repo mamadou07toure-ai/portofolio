@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
-import { Download, GraduationCap, Compass, ShieldCheck, Cpu, Lightbulb, Rocket, X } from 'lucide-react';
+import { FileText, GraduationCap, Compass, ShieldCheck, Cpu, Lightbulb, Rocket, X } from 'lucide-react';
 import { personalInfo, aboutTexts } from '@/data/personal';
 import { Button } from '@/components/ui/Button/Button';
+import { CVModal } from '@/components/ui/CVModal/CVModal';
 import { ScrollReveal } from '@/components/animations/ScrollReveal/ScrollReveal';
 import styles from './About.module.scss';
 
 export const About: React.FC = () => {
   const [selectedCert, setSelectedCert] = useState<string | null>(null);
+  const [isCVOpen, setIsCVOpen] = useState(false);
 
   const certificates = [
     {
@@ -54,13 +56,12 @@ export const About: React.FC = () => {
           <ScrollReveal direction="up" delay={0.3}>
             <div className={styles.actionRow}>
               <Button
-                href="/assets/cv/mamadou-toure-cv.pdf"
                 variant="primary"
                 size="md"
-                download="CV-Mamadou-Toure.pdf"
-                icon={<Download size={16} />}
+                onClick={() => setIsCVOpen(true)}
+                icon={<FileText size={16} />}
               >
-                Télécharger mon CV (PDF)
+                Consulter mon CV
               </Button>
             </div>
           </ScrollReveal>
@@ -204,41 +205,101 @@ export const About: React.FC = () => {
           <div className={styles.interestsGrid}>
             <ScrollReveal direction="up" delay={0.1}>
               <div className={styles.interestCard}>
-                <ShieldCheck size={24} className={styles.interestIcon} />
-                <h3 className={styles.interestTitle}>Cybersécurité</h3>
-                <p className={styles.interestDesc}>
-                  Protection des données mobiles, détection proactive de fraudes téléphoniques et ingénierie de sécurité applicative.
-                </p>
+                <div className={styles.interestIllustrationWrap}>
+                  <img
+                    src="/assets/illustrations/cybersecurity.svg"
+                    alt="Illustration Cybersécurité et Détection de Menaces"
+                    className={styles.interestIllustration}
+                    loading="lazy"
+                    width="600"
+                    height="360"
+                  />
+                </div>
+                <div className={styles.interestCardBody}>
+                  <div className={styles.interestHeader}>
+                    <ShieldCheck size={20} className={styles.interestIcon} />
+                    <span className={styles.interestTag}>VEILLE ACTIVE</span>
+                  </div>
+                  <h3 className={styles.interestTitle}>Cybersécurité</h3>
+                  <p className={styles.interestDesc}>
+                    Protection des données mobiles, détection proactive de fraudes téléphoniques et ingénierie de sécurité applicative.
+                  </p>
+                </div>
               </div>
             </ScrollReveal>
 
             <ScrollReveal direction="up" delay={0.2}>
               <div className={styles.interestCard}>
-                <Cpu size={24} className={styles.interestIcon} />
-                <h3 className={styles.interestTitle}>Recherche &amp; Innovation IA</h3>
-                <p className={styles.interestDesc}>
-                  Modèles de Machine Learning embarqués, interopérabilité ONNX sur smartphone et traitement du langage naturel.
-                </p>
+                <div className={styles.interestIllustrationWrap}>
+                  <img
+                    src="/assets/illustrations/ai-research.svg"
+                    alt="Illustration Recherche et Innovation en Intelligence Artificielle"
+                    className={styles.interestIllustration}
+                    loading="lazy"
+                    width="600"
+                    height="360"
+                  />
+                </div>
+                <div className={styles.interestCardBody}>
+                  <div className={styles.interestHeader}>
+                    <Cpu size={20} className={styles.interestIcon} />
+                    <span className={styles.interestTag}>ML // ONNX</span>
+                  </div>
+                  <h3 className={styles.interestTitle}>Recherche &amp; Innovation IA</h3>
+                  <p className={styles.interestDesc}>
+                    Modèles de Machine Learning embarqués, interopérabilité ONNX sur smartphone et traitement du langage naturel.
+                  </p>
+                </div>
               </div>
             </ScrollReveal>
 
             <ScrollReveal direction="up" delay={0.3}>
               <div className={styles.interestCard}>
-                <Lightbulb size={24} className={styles.interestIcon} />
-                <h3 className={styles.interestTitle}>Nouvelles Technologies</h3>
-                <p className={styles.interestDesc}>
-                  Architectures web distribuées, conteneurisation Docker, frameworks modernes et scalabilité des infrastructures cloud.
-                </p>
+                <div className={styles.interestIllustrationWrap}>
+                  <img
+                    src="/assets/illustrations/cloud-tech.svg"
+                    alt="Illustration Architectures Distribuées et Cloud Computing"
+                    className={styles.interestIllustration}
+                    loading="lazy"
+                    width="600"
+                    height="360"
+                  />
+                </div>
+                <div className={styles.interestCardBody}>
+                  <div className={styles.interestHeader}>
+                    <Lightbulb size={20} className={styles.interestIcon} />
+                    <span className={styles.interestTag}>DOCKER // CLOUD</span>
+                  </div>
+                  <h3 className={styles.interestTitle}>Nouvelles Technologies</h3>
+                  <p className={styles.interestDesc}>
+                    Architectures web distribuées, conteneurisation Docker, frameworks modernes et scalabilité des infrastructures cloud.
+                  </p>
+                </div>
               </div>
             </ScrollReveal>
 
             <ScrollReveal direction="up" delay={0.4}>
               <div className={styles.interestCard}>
-                <Rocket size={24} className={styles.interestIcon} />
-                <h3 className={styles.interestTitle}>Entrepreneuriat Technologique</h3>
-                <p className={styles.interestDesc}>
-                  Lancement de produits numériques déployés répondant aux besoins du marché guinéen et ouest-africain.
-                </p>
+                <div className={styles.interestIllustrationWrap}>
+                  <img
+                    src="/assets/illustrations/entrepreneurship.svg"
+                    alt="Illustration Entrepreneuriat Technologique et Scaling"
+                    className={styles.interestIllustration}
+                    loading="lazy"
+                    width="600"
+                    height="360"
+                  />
+                </div>
+                <div className={styles.interestCardBody}>
+                  <div className={styles.interestHeader}>
+                    <Rocket size={20} className={styles.interestIcon} />
+                    <span className={styles.interestTag}>PRODUITS RÉELS</span>
+                  </div>
+                  <h3 className={styles.interestTitle}>Entrepreneuriat Technologique</h3>
+                  <p className={styles.interestDesc}>
+                    Lancement de produits numériques déployés répondant aux besoins du marché guinéen et ouest-africain.
+                  </p>
+                </div>
               </div>
             </ScrollReveal>
           </div>
@@ -281,6 +342,9 @@ export const About: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Interactive CV Document Viewer Modal */}
+      <CVModal isOpen={isCVOpen} onClose={() => setIsCVOpen(false)} />
     </div>
   );
 };

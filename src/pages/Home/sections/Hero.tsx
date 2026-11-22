@@ -1,11 +1,14 @@
-import React from 'react';
-import { ArrowRight, Download, Send, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, FileText, Send, Sparkles } from 'lucide-react';
 import { personalInfo, homeTexts } from '@/data/personal';
 import { Button } from '@/components/ui/Button/Button';
+import { CVModal } from '@/components/ui/CVModal/CVModal';
 import { ScrollReveal } from '@/components/animations/ScrollReveal/ScrollReveal';
 import styles from './Hero.module.scss';
 
 export const Hero: React.FC = () => {
+  const [isCVOpen, setIsCVOpen] = useState(false);
+
   return (
     <section className={styles.heroSection}>
       <div className={styles.container}>
@@ -51,13 +54,12 @@ export const Hero: React.FC = () => {
                 {homeTexts.hero.ctaSecondary}
               </Button>
               <Button
-                href="/assets/cv/mamadou-toure-cv.pdf"
                 variant="ghost"
                 size="md"
-                download="CV-Mamadou-Toure.pdf"
-                icon={<Download size={16} />}
+                onClick={() => setIsCVOpen(true)}
+                icon={<FileText size={16} />}
               >
-                {homeTexts.hero.ctaCV}
+                Consulter mon CV
               </Button>
             </div>
           </ScrollReveal>
@@ -97,6 +99,9 @@ export const Hero: React.FC = () => {
           </ScrollReveal>
         </div>
       </div>
+
+      {/* Interactive CV Document Viewer Modal */}
+      <CVModal isOpen={isCVOpen} onClose={() => setIsCVOpen(false)} />
     </section>
   );
 };

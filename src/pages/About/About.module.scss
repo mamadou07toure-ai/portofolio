@@ -432,24 +432,70 @@
 
 .interestCard {
   height: 100%;
-  padding: $space-lg;
+  padding: $space-md;
   background-color: #141414;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: $radius-md;
   display: flex;
   flex-direction: column;
-  gap: $space-xs;
-  transition: all $duration-fast ease;
+  transition: all $duration-normal $ease-out-expo;
 
   &:hover {
-    border-color: rgba(215, 25, 45, 0.3);
+    border-color: rgba(215, 25, 45, 0.45);
     background-color: #181818;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(215, 25, 45, 0.12);
+
+    .interestIllustration {
+      transform: scale(1.05);
+    }
   }
+}
+
+.interestIllustrationWrap {
+  width: 100%;
+  aspect-ratio: 16 / 9.5;
+  border-radius: $radius-sm;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: $space-md;
+  background-color: #101010;
+}
+
+.interestIllustration {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s $ease-out-expo;
+}
+
+.interestCardBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.interestHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
 }
 
 .interestIcon {
   color: $color-red;
-  margin-bottom: 6px;
+}
+
+.interestTag {
+  font-family: $font-mono;
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  color: $color-red;
+  background-color: rgba(215, 25, 45, 0.1);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 700;
 }
 
 .interestTitle {
@@ -457,6 +503,7 @@
   font-size: 1.05rem;
   font-weight: 700;
   color: $color-white;
+  margin-bottom: 6px;
 }
 
 .interestDesc {
