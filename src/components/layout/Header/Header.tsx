@@ -2,12 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu as MenuIcon, X } from 'lucide-react';
 import { navItems } from '@/data/navigation';
+import { CVModal } from '@/components/ui/CVModal/CVModal';
 import { Menu } from '../Menu/Menu';
 import styles from './Header.module.scss';
 
 export const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isCVOpen, setIsCVOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -61,11 +63,16 @@ export const Header: React.FC = () => {
             </ul>
           </nav>
 
-          {/* Right Side: Contact CTA & Menu Toggle Trigger */}
+          {/* Right Side: CV CTA & Menu Toggle Trigger */}
           <div className={styles.actions}>
-            <Link to="/contact" className={styles.contactBtn}>
-              Me contacter
-            </Link>
+            <button
+              type="button"
+              className={styles.cvBtn}
+              onClick={() => setIsCVOpen(true)}
+              aria-label="Voir mon Curriculum Vitæ"
+            >
+              Voir mon CV
+            </button>
 
             <button
               type="button"
@@ -87,6 +94,9 @@ export const Header: React.FC = () => {
 
       {/* Fullscreen Editorial Overlay Menu */}
       <Menu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+
+      {/* CV Modal */}
+      <CVModal isOpen={isCVOpen} onClose={() => setIsCVOpen(false)} />
     </>
   );
 };

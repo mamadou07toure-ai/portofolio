@@ -4,7 +4,15 @@
 .section {
   padding-top: $space-section;
   padding-bottom: $space-section;
-  background-color: #101010;
+  background-color: #0d0d0d;
+  position: relative;
+  overflow: hidden;
+
+  // Subtle clean grid lines
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
 
   @include laptop {
     padding-top: $space-3xl;
@@ -14,131 +22,353 @@
 
 .container {
   @include container;
+  position: relative;
+  z-index: 2;
 }
+
+// --- Header ---
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: $space-lg;
-  margin-bottom: $space-3xl;
+  gap: $space-xl;
+  margin-bottom: $space-2xl;
 
   @include tablet {
     flex-direction: column;
     align-items: flex-start;
+    gap: $space-md;
     margin-bottom: $space-xl;
   }
 }
 
+.headerText {
+  max-width: 660px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: $space-xs;
+}
+
+.monoNumber {
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  color: $color-red;
+  font-weight: 700;
+}
+
 .monoTag {
+  display: inline-block;
   font-family: $font-mono;
   font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  color: #888888;
-  display: block;
-  margin-bottom: $space-xs;
+  letter-spacing: 0.14em;
+  color: #888899;
+  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .title {
   font-family: $font-heading;
-  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
-  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 700;
   color: $color-white;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: $space-sm;
 }
 
-.milestonesGrid {
+.subtitle {
+  font-size: 1rem;
+  color: #999999;
+  line-height: 1.6;
+}
+
+.headerAction {
+  flex-shrink: 0;
+}
+
+// --- 4-Step Trajectory Grid ---
+
+.timelineGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: $space-lg;
+  gap: $space-md;
+  margin-bottom: $space-xl;
 
   @include laptop {
     grid-template-columns: repeat(2, 1fr);
+    gap: $space-md;
   }
 
-  @include tablet {
+  @include mobile {
     grid-template-columns: 1fr;
+    gap: $space-sm;
   }
 }
 
-.cardWrapper {
-  height: 100%;
+.cardWrap {
+  display: flex;
 }
 
 .milestoneCard {
-  height: 100%;
-  padding: $space-xl;
-  background-color: #151515;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: $radius-md;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  transition: all $duration-normal $ease-out-expo;
+  background-color: #141416;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid rgba(255, 255, 255, 0.15); // Left vertical stripe
+  border-radius: $radius-lg;
+  padding: 16px 18px;
   position: relative;
   overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 3px;
-    height: 0;
-    background-color: $color-red;
-    transition: height $duration-normal $ease-out-expo;
-  }
+  transition: all $duration-normal $ease-out-expo;
 
   &:hover {
     transform: translateY(-4px);
-    border-color: rgba(215, 25, 45, 0.3);
-    background-color: #181818;
+    border-color: rgba(255, 255, 255, 0.18);
+    border-left-color: $color-red;
+    background-color: #18181c;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 
-    &::before {
-      height: 100%;
+    .cardWatermark {
+      opacity: 0.14;
+      color: $color-red;
+      transform: scale(1.04);
     }
-  }
-
-  @include tablet {
-    padding: $space-lg;
   }
 }
 
-.badgeRow {
-  margin-bottom: $space-md;
+.currentCard {
+  border-left-color: $color-red; // Highlighted current year with red vertical accent
+  border-color: rgba(215, 25, 45, 0.35);
+  background: linear-gradient(180deg, rgba(215, 25, 45, 0.08) 0%, #141416 100%);
+  box-shadow: 0 4px 24px rgba(215, 25, 45, 0.1);
+
+  .cardWatermark {
+    opacity: 0.1;
+    color: $color-red;
+  }
+
+  &:hover {
+    border-color: rgba(215, 25, 45, 0.6);
+    border-left-color: $color-red-light;
+    box-shadow: 0 8px 32px rgba(215, 25, 45, 0.18);
+  }
+}
+
+// Background Giant Watermark Number
+.cardWatermark {
+  position: absolute;
+  top: -8px;
+  right: 12px;
+  font-family: $font-heading;
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffffff;
+  opacity: 0.05;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  transition: all $duration-normal $ease-out-expo;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.yearNumber {
+  font-family: $font-heading;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: $color-white;
+  letter-spacing: -0.03em;
+}
+
+.badgeWrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   font-family: $font-mono;
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  padding: 4px 10px;
-  border-radius: $radius-sm;
-  background-color: rgba(215, 25, 45, 0.12);
-  color: #ff5e70;
-  border: 1px solid rgba(215, 25, 45, 0.25);
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-full;
+  color: #aaaaaa;
+  text-transform: uppercase;
   font-weight: 600;
 }
 
-.cardTitle {
-  font-family: $font-heading;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: $color-white;
-  line-height: 1.35;
-  margin-bottom: 4px;
+.currentBadge {
+  background-color: rgba(215, 25, 45, 0.14);
+  border-color: rgba(215, 25, 45, 0.4);
+  color: #ff6b7d;
 }
 
-.teamText {
+.pulseDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: $color-red;
+  box-shadow: 0 0 6px $color-red;
+  animation: livePulse 2s infinite ease-in-out;
+}
+
+@keyframes livePulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+}
+
+.iconBox {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #dddddd;
+  margin-bottom: $space-sm;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .currentCard & {
+    background-color: rgba(215, 25, 45, 0.12);
+    border-color: rgba(215, 25, 45, 0.25);
+    color: #ff5266;
+  }
+}
+
+.milestoneTitle {
+  font-family: $font-heading;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: $color-white;
+  margin-bottom: 2px;
+  line-height: 1.35;
+}
+
+.institution {
   font-family: $font-mono;
-  font-size: 0.75rem;
-  color: $color-red;
-  margin-bottom: $space-md;
+  font-size: 0.7rem;
+  color: #888888;
+  margin-bottom: 8px;
+  display: block;
 }
 
 .description {
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: #888888;
+  font-size: 0.8125rem;
+  color: #a0a0a0;
+  line-height: 1.5;
+  margin-top: auto;
+}
+
+// --- Bottom Spotlight Distinction Banner ---
+
+.spotlightBanner {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  padding: $space-sm $space-md;
+  background: linear-gradient(90deg, rgba(215, 25, 45, 0.08) 0%, rgba(20, 20, 20, 0.95) 50%, rgba(20, 20, 20, 0.95) 100%);
+  border: 1px solid rgba(215, 25, 45, 0.25);
+  border-radius: $radius-md;
+
+  @include tablet {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-sm;
+    padding: $space-md;
+  }
+}
+
+.spotlightIconBox {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background-color: rgba(215, 25, 45, 0.15);
+  border: 1px solid rgba(215, 25, 45, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff475b;
+  flex-shrink: 0;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.spotlightContent {
+  flex: 1;
+}
+
+.spotlightTag {
+  display: block;
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  color: $color-red;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.spotlightText {
+  font-size: 0.9375rem;
+  color: #cccccc;
+  line-height: 1.5;
+  margin: 0;
+
+  strong {
+    color: $color-white;
+    font-weight: 600;
+  }
+
+  em {
+    color: #ff6b7d;
+    font-style: normal;
+  }
+}
+
+.spotlightAction {
+  flex-shrink: 0;
+
+  @include tablet {
+    width: 100%;
+
+    a, button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
 }

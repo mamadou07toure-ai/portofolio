@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle, ArrowUp } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '@/components/ui/Icons';
+import { ArrowUp, Mail } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from '@/components/ui/Icons';
 import { navItems } from '@/data/navigation';
 import { personalInfo } from '@/data/personal';
 import styles from './Footer.module.scss';
@@ -45,7 +45,7 @@ export const Footer: React.FC = () => {
             <ul className={styles.socialList}>
               <li>
                 <a
-                  href="https://github.com/mamadou07toure07-ai"
+                  href="https://github.com/mamadou07toure-ai"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.socialItem}
@@ -55,10 +55,25 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <span className={styles.socialItemPlaceholder}>
-                  <MessageCircle size={16} />
-                  <span>WhatsApp (Bientôt disponible)</span>
-                </span>
+                <a
+                  href="https://wa.me/224621511877"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.socialItem}
+                  title="Échanger sur WhatsApp"
+                >
+                  <WhatsappIcon size={16} />
+                  <span>WhatsApp</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:mamadou07toure@gmail.com"
+                  className={styles.socialItem}
+                >
+                  <Mail size={16} />
+                  <span>mamadou07toure@gmail.com</span>
+                </a>
               </li>
               <li>
                 <span className={styles.socialItemPlaceholder}>
@@ -85,9 +100,6 @@ export const Footer: React.FC = () => {
         <div className={styles.bottomRow}>
           <p className={styles.copyright}>
             © {currentYear} {personalInfo.fullName}. Tous droits réservés.
-          </p>
-          <p className={styles.editionTag}>
-            THE CREATIVE ARCHITECT // RED EDITION
           </p>
         </div>
       </div>

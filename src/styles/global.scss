@@ -33,12 +33,12 @@ body {
   color: #ffffff;
 }
 
-// Global subtle grid background pattern for editorial texture
+// Global subtle red architectural grid inspired by reference poster
 .bg-grid-subtle {
-  background-size: 60px 60px;
+  background-size: 40px 40px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    linear-gradient(to right, rgba(215, 25, 45, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(215, 25, 45, 0.08) 1px, transparent 1px);
 }
 
 // Light section variant (the 20% white balance specified in the brief)

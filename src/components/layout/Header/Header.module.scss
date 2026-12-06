@@ -13,15 +13,17 @@
 
   &.scrolled {
     height: 72px;
-    background-color: rgba(16, 16, 16, 0.85);
+    background-color: rgba(14, 14, 16, 0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
   }
 
   &.menuOpen {
     background-color: transparent;
-    border-bottom-color: transparent;
+    border-bottom: none;
+    box-shadow: none;
   }
 }
 
@@ -121,6 +123,7 @@
   z-index: 1001;
 }
 
+.cvBtn,
 .contactBtn {
   font-family: $font-mono;
   font-size: 0.75rem;
@@ -133,6 +136,10 @@
   color: #ffffff;
   border-radius: $radius-sm;
   transition: all $duration-fast ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
   &:hover {
     background-color: $color-red;

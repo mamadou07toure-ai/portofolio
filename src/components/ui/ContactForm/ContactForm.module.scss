@@ -6,6 +6,8 @@
   flex-direction: column;
   gap: $space-lg;
   width: 100%;
+  position: relative;
+  z-index: 2;
 }
 
 .honeypot {

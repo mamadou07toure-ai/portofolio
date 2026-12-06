@@ -7,53 +7,49 @@ import { ExpertiseDomain, Technology } from '@/types';
 export const expertiseDomains: ExpertiseDomain[] = [
   {
     id: 'software-dev',
-    title: 'Développement logiciel',
+    title: 'Développement Logiciel',
     description:
-      'Ingénierie de solutions complètes, de l\'architecture backend aux interfaces modernes, alliant performance, scalabilité et robustesse.',
+      'Architecture backend, APIs REST et applications web & mobiles scalables.',
     items: [
-      'Applications web modernes & performantes',
-      'Applications mobiles cross-platform',
-      'Architecture d\'API RESTful robustes',
-      'Modélisation et optimisation de bases de données',
+      'Applications web & mobiles',
+      'APIs RESTful sécurisées',
+      'Modélisation PostgreSQL & MySQL',
     ],
     icon: 'code',
   },
   {
     id: 'artificial-intelligence',
-    title: 'Intelligence artificielle',
+    title: 'Intelligence Artificielle',
     description:
-      'Conception et intégration de modèles intelligents appliqués à la résolution de problématiques réelles et à la sécurité.',
+      'Conception et intégration de modèles de machine learning adaptés aux besoins métiers et aux contraintes de production.',
     items: [
-      'Machine Learning & préparation de données',
-      'Entraînement et évaluation de modèles',
-      'Optimisation et intégration ONNX sur mobile',
-      'Applications intelligentes & traitement automatique',
+      'Machine Learning & classification',
+      'Intégration ONNX sur mobile',
+      'Traitement et analyse de données',
     ],
     icon: 'cpu',
   },
   {
     id: 'product-design',
-    title: 'Conception de produits numériques',
+    title: 'Architecture Produit',
     description:
-      'Approche centrée utilisateur et méthodique : transformer un besoin fonctionnel en une expérience fluide et un produit viable.',
+      'Transformation d\'un besoin métier en une solution technique fluide et exploitable.',
     items: [
-      'Analyse rigoureuse des besoins & spécifications',
-      'Conception d\'architectures fonctionnelles',
-      'Prototypage rapide & tests d\'usage',
-      'Design d\'interfaces épurées et ergonomiques',
+      'Spécifications techniques claires',
+      'Prototypage rapide',
+      'Expérience utilisateur intuitive',
     ],
     icon: 'layers',
   },
   {
     id: 'tech-entrepreneurship',
-    title: 'Entrepreneuriat technologique',
+    title: 'Déploiement & Impact',
     description:
-      'Vision stratégique associant compréhension du marché local, innovation produit et mise en œuvre concrète sur le terrain.',
+      'Mise en service réelle de solutions digitales adaptées aux réalités du terrain.',
     items: [
-      'Innovation et identification d\'opportunités',
-      'Lancement de produits numériques déployés',
-      'Gestion de projet technique de bout en bout',
-      'Stratégie de passage de l\'idée à l\'impact réel',
+      'Produits en production réelle',
+      'Culture de livraison rapide',
+      'Gestion de projet de A à Z',
     ],
     icon: 'rocket',
   },

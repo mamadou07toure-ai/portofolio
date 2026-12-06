@@ -18,7 +18,7 @@ export const Projects: React.FC = () => {
       <header className={styles.heroHeader}>
         <div className={styles.container}>
           <ScrollReveal direction="down">
-            <span className={styles.monoTag}>// PORTFOLIO DES RÉALISATIONS</span>
+            <span className={styles.monoTag}>PORTFOLIO DES RÉALISATIONS</span>
           </ScrollReveal>
 
           <ScrollReveal direction="up" delay={0.1}>

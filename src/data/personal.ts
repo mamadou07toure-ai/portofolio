@@ -12,22 +12,24 @@ export const personalInfo: PersonalInfo = {
   complementary:
     'Je transforme les idées en solutions numériques, en associant réflexion, technologie et créativité.',
   bio: `Je suis Mamadou Touré, développeur et entrepreneur technologique. Je conçois et développe des solutions numériques en associant créativité, ingénierie et innovation, avec une ambition : transformer les idées en produits utiles qui répondent à des problèmes concrets.`,
-  location: 'Guinée',
+  location: 'Guinée (Conakry)',
   availability:
     'Ouvert aux opportunités professionnelles, collaborations et projets innovants.',
+  email: 'mamadou07toure@gmail.com',
+  phone: '+224 621 51 18 77',
+  whatsapp: '+224 621 51 18 77',
 };
 
 export const socialLinks: SocialLink[] = [
   {
     platform: 'GitHub',
-    url: 'https://github.com/mamadou07toure07-ai',
+    url: 'https://github.com/mamadou07toure-ai',
     icon: 'github',
   },
   {
     platform: 'WhatsApp',
-    url: '#', // À fournir
+    url: 'https://wa.me/224621511877',
     icon: 'message-circle',
-    placeholder: true,
   },
   {
     platform: 'LinkedIn',
@@ -38,7 +40,7 @@ export const socialLinks: SocialLink[] = [
 ];
 
 export const stats: StatItem[] = [
-  { label: 'Projets réalisés', value: 8 },
+  { label: 'Projets réalisés', value: 6 },
   { label: 'Technologies maîtrisées', value: 19 },
   { label: "Années d'informatique", value: 3, suffix: '+' },
   { label: 'Distinction obtenue', value: 1 },

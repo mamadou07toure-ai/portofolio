@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Code2, Cpu, Layers, Rocket } from 'lucide-react';
+import { ArrowRight, Code2, Cpu, Layers, Rocket, CheckCircle2 } from 'lucide-react';
 import { expertiseDomains } from '@/data/expertise';
 import { renderTechLogo } from '@/components/ui/TechLogos';
 import { Button } from '@/components/ui/Button/Button';
@@ -21,17 +21,27 @@ export const ExpertisePreview: React.FC = () => {
     }
   };
 
+  const domainTags: Record<string, string> = {
+    'software-dev': 'CORE ARCHITECTURE',
+    'artificial-intelligence': 'IA APPLIQUÉE & ML',
+    'product-design': 'PRODUIT & SYSTÈMES',
+    'tech-entrepreneurship': 'IMPACT & VENTURE',
+  };
+
   return (
-    <section className={styles.section}>
+    <section className={styles.section} id="expertise-apercu">
       <div className={styles.container}>
         {/* Top Row Header */}
         <div className={styles.header}>
           <div>
             <ScrollReveal direction="down">
-              <span className={styles.monoTag}>// COMPÉTENCES FONDAMENTALES</span>
+              <div className={styles.eyebrow}>
+                <span className={styles.monoNumber}>04</span>
+                <span className={styles.monoTag}>CHAMP D'INTERVENTION &amp; EXPERTISE</span>
+              </div>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={0.1}>
-              <h2 className={styles.title}>Quatre domaines d'intervention</h2>
+              <h2 className={styles.title}>Quatre piliers d'ingénierie</h2>
             </ScrollReveal>
           </div>
 
@@ -42,12 +52,12 @@ export const ExpertisePreview: React.FC = () => {
               size="md"
               icon={<ArrowRight size={16} />}
             >
-              Voir la stack technologique
+              Expertise complète
             </Button>
           </ScrollReveal>
         </div>
 
-        {/* 4 Domains Editorial Grid */}
+        {/* 4 Domains Architectural Cards (Clean, Human, No AI JPEGs) */}
         <div className={styles.grid}>
           {expertiseDomains.map((domain, index) => (
             <ScrollReveal
@@ -57,18 +67,25 @@ export const ExpertisePreview: React.FC = () => {
               className={styles.cardWrapper}
             >
               <div className={styles.card}>
-                <div className={styles.cardHeader}>
+                {/* Background Giant Watermark Number (matching user's reference design) */}
+                <span className={styles.cardWatermark} aria-hidden="true">
+                  0{index + 1}
+                </span>
+
+                <div className={styles.cardTopRow}>
                   <div className={styles.iconBox}>{getIcon(domain.icon)}</div>
-                  <span className={styles.cardNumber}>0{index + 1}</span>
+                  <span className={styles.domainTag}>{domainTags[domain.id]}</span>
                 </div>
 
                 <h3 className={styles.cardTitle}>{domain.title}</h3>
                 <p className={styles.cardDesc}>{domain.description}</p>
 
+                <div className={styles.divider} />
+
                 <ul className={styles.itemList}>
                   {domain.items.map((item, i) => (
                     <li key={i} className={styles.item}>
-                      <span className={styles.itemDot} />
+                      <span className={styles.itemIndicator} />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -81,7 +98,7 @@ export const ExpertisePreview: React.FC = () => {
         {/* Featured Real Tech Logos Strip */}
         <ScrollReveal direction="up" delay={0.3} className={styles.techStripWrapper}>
           <div className={styles.techStrip}>
-            <span className={styles.stripTitle}>ÉCOSYSTÈME MAÎTRISÉ //</span>
+            <span className={styles.stripTitle}>ÉCOSYSTÈME MAÎTRISÉ EN PRODUCTION</span>
             <div className={styles.stripLogos}>
               {[
                 { name: 'React', label: 'React' },

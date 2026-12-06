@@ -12,6 +12,7 @@ import {
 import { expertiseDomains, technologies } from '@/data/expertise';
 import { renderTechLogo } from '@/components/ui/TechLogos';
 import { ScrollReveal } from '@/components/animations/ScrollReveal/ScrollReveal';
+import { Workflow } from '@/pages/Home/sections/Workflow';
 import styles from './Expertise.module.scss';
 
 export const Expertise: React.FC = () => {
@@ -52,7 +53,7 @@ export const Expertise: React.FC = () => {
       <header className={styles.heroHeader}>
         <div className={styles.container}>
           <ScrollReveal direction="down">
-            <span className={styles.monoTag}>// SAVOIR-FAIRE &amp; INGÉNIERIE</span>
+            <span className={styles.monoTag}>SAVOIR-FAIRE &amp; INGÉNIERIE</span>
           </ScrollReveal>
 
           <ScrollReveal direction="up" delay={0.1}>
@@ -86,9 +87,14 @@ export const Expertise: React.FC = () => {
                 className={styles.domainCardWrapper}
               >
                 <div className={styles.domainCard}>
+                  {/* Giant Watermark Number */}
+                  <span className={styles.cardWatermark} aria-hidden="true">
+                    0{index + 1}
+                  </span>
+
                   <div className={styles.cardHeader}>
                     <div className={styles.iconBox}>{getDomainIcon(domain.icon)}</div>
-                    <span className={styles.domainIndex}>DOMAINE // 0{index + 1}</span>
+                    <span className={styles.domainIndex}>DOMAINE · 0{index + 1}</span>
                   </div>
 
                   <h3 className={styles.domainTitle}>{domain.title}</h3>
@@ -112,12 +118,15 @@ export const Expertise: React.FC = () => {
         </div>
       </section>
 
-      {/* Section 2: Verified Technologies Grid (No artificial percentages) */}
+      {/* Section 2: Méthodologie d'Ingénierie de A à Z & IA Maîtrisée */}
+      <Workflow sectionNumber="02" />
+
+      {/* Section 3: Verified Technologies Grid (No artificial percentages) */}
       <section className={styles.techSection}>
         <div className={styles.container}>
           <ScrollReveal direction="up">
             <div className={styles.sectionHeading}>
-              <span className={styles.sectionNumber}>02</span>
+              <span className={styles.sectionNumber}>03</span>
               <div>
                 <h2 className={styles.sectionTitle}>Technologies &amp; Écosystème</h2>
                 <p className={styles.techNotice}>

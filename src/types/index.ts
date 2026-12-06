@@ -87,6 +87,9 @@ export interface PersonalInfo {
   bio: string;
   location: string;
   availability: string;
+  email?: string;
+  phone?: string;
+  whatsapp?: string;
 }
 
 export interface SocialLink {

@@ -4,28 +4,28 @@
 .tag {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   font-family: $font-mono;
-  font-weight: 500;
+  font-weight: 600;
   border-radius: $radius-sm;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .sm {
+  font-size: 0.625rem;
+  padding: 2px 6px;
+}
+
+.md {
   font-size: 0.6875rem;
   padding: 3px 8px;
 }
 
-.md {
-  font-size: 0.75rem;
-  padding: 4px 12px;
-}
-
 .default {
   background-color: rgba(255, 255, 255, 0.05);
-  color: #c0c0c0;
+  color: #b5b5b5;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -37,13 +37,13 @@
 
 .outline {
   background-color: transparent;
-  color: #999999;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #888888;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .pill {
   border-radius: $radius-full;
-  background-color: #1a1a1a;
-  color: #e0e0e0;
-  border: 1px solid #333333;
+  background-color: #161616;
+  color: #d0d0d0;
+  border: 1px solid #2a2a2a;
 }

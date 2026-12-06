@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1060" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient: Deep architectural crimson to intense red -->
+    <radialGradient id="bgGlow" cx="60%" cy="25%" r="75%" fx="50%" fy="15%">
+      <stop offset="0%" stop-color="#E01024" />
+      <stop offset="35%" stop-color="#B80819" />
+      <stop offset="70%" stop-color="#6B000B" />
+      <stop offset="100%" stop-color="#3D0006" />
+    </radialGradient>
+
+    <!-- Linear Grid Pattern for the background -->
+    <pattern id="posterGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255, 255, 255, 0.11)" stroke-width="1.2" />
+    </pattern>
+
+    <!-- 3D Monolith Facet Gradients -->
+    <linearGradient id="facetFront1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1E1E" />
+      <stop offset="100%" stop-color="#080808" />
+    </linearGradient>
+
+    <linearGradient id="facetSide1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141414" />
+      <stop offset="100%" stop-color="#050505" />
+    </linearGradient>
+
+    <linearGradient id="facetSummit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#282828" />
+      <stop offset="50%" stop-color="#141414" />
+      <stop offset="100%" stop-color="#0A0A0A" />
+    </linearGradient>
+
+    <!-- Flag Drop Shadow -->
+    <filter id="shadowFilter" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+
+    <filter id="textGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="rgba(0,0,0,0.5)" />
+    </filter>
+  </defs>
+
+  <style>
+    .bold-title {
+      font-family: 'Sora', 'Montserrat', -apple-system, sans-serif;
+      font-weight: 800;
+      fill: #FFFFFF;
+      letter-spacing: -0.035em;
+    }
+    .sub-title {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-weight: 500;
+      fill: rgba(255, 255, 255, 0.88);
+      letter-spacing: -0.01em;
+    }
+    .quote-text {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-weight: 600;
+      fill: #E5E7EB;
+      letter-spacing: -0.01em;
+    }
+    .accent-red {
+      fill: #FF3B4D;
+      font-weight: 700;
+    }
+    .brand-meta {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      fill: rgba(255, 255, 255, 0.7);
+      font-weight: 600;
+    }
+  </style>
+
+  <!-- 1. Background Fill with Radial Lighting -->
+  <rect width="800" height="1060" fill="url(#bgGlow)" />
+
+  <!-- 2. Grid Overlay (Fine white architectural lines) -->
+  <rect width="800" height="1060" fill="url(#posterGrid)" />
+
+  <!-- 3. Top Header Elements -->
+  <!-- Left: Monogram M.TOURE Signature -->
+  <g transform="translate(64, 56)">
+    <!-- Monogram Circle Graphic -->
+    <circle cx="22" cy="22" r="22" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="2" />
+    <path d="M 14 30 L 14 14 L 22 22 L 30 14 L 30 30" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Right: Social / Creator Tag -->
+  <g transform="translate(736, 70)" text-anchor="end">
+    <text class="brand-meta">M.TOURE · DEV &amp; ARCHITECTURE</text>
+  </g>
+
+  <!-- 4. Hero Editorial Typography -->
+  <g transform="translate(64, 215)">
+    <text x="0" y="0" class="bold-title" font-size="74" filter="url(#textGlow)">Mériter</text>
+    <text x="0" y="78" class="bold-title" font-size="74" filter="url(#textGlow)">le Drapeau</text>
+
+    <!-- Subtitle: Translated Message -->
+    <text x="0" y="148" class="sub-title" font-size="22" opacity="0.95">Tout le monde convoite le drapeau.</text>
+    <text x="0" y="180" class="sub-title" font-size="22" opacity="0.95">Mais rares sont ceux qui respectent le chemin.</text>
+  </g>
+
+  <!-- 5. 3D Architectural Isometric Monolith & Zigzag Path -->
+  <g filter="url(#shadowFilter)">
+    <!-- Base Deep Shadow beneath Monolith -->
+    <polygon points="0,1060 800,1060 800,740 680,530 420,630 180,750 0,860" fill="#020202" opacity="0.85" />
+
+    <!-- MONOLITH WALLS (Vertical Isometric Slices in Charcoal/Black) -->
+    <!-- Far Right High Peak Tower Wall -->
+    <polygon points="680,530 680,840 540,940 540,650" fill="url(#facetSummit)" />
+    <!-- Rear Shadow Cliff -->
+    <polygon points="680,530 730,730 720,1060 680,1060" fill="#040404" />
+    
+    <!-- Central Tower Walls -->
+    <polygon points="420,630 420,950 290,1060 290,740" fill="url(#facetFront1)" />
+    <polygon points="540,650 540,940 420,950 420,630" fill="url(#facetSide1)" />
+
+    <!-- Left Segment Walls -->
+    <polygon points="180,750 180,1060 0,1060 0,860" fill="#0A0A0A" />
+    <polygon points="290,740 290,1060 180,1060 180,750" fill="url(#facetSide1)" />
+
+    <!-- THE WHITE ASCENDING PATHWAY (Top Faces in Stark White / Cream) -->
+    <!-- Segment 1: Bottom left start -->
+    <polygon points="0,860 180,750 205,765 0,910" fill="#FFFFFF" />
+    
+    <!-- Segment 2: Turning corner 1 -->
+    <polygon points="180,750 290,740 315,755 205,765" fill="#F4F4F4" />
+
+    <!-- Segment 3: Sharp Zigzag incline -->
+    <polygon points="290,740 420,630 445,645 315,755" fill="#FFFFFF" />
+
+    <!-- Segment 4: Mid Ridge plateau -->
+    <polygon points="420,630 540,650 565,665 445,645" fill="#EFEFEF" />
+
+    <!-- Segment 5: Steep Ascent to the Summit -->
+    <polygon points="540,650 680,530 705,545 565,665" fill="#FFFFFF" />
+
+    <!-- Summit Platform Top -->
+    <polygon points="680,530 705,545 690,520 670,515" fill="#FFFFFF" />
+
+    <!-- STAIR / STEP ACCENTS ON THE PATH (Geometric notches) -->
+    <g stroke="rgba(0, 0, 0, 0.15)" stroke-width="2">
+      <line x1="45" y1="835" x2="65" y2="850" />
+      <line x1="95" y1="805" x2="115" y2="820" />
+      <line x1="140" y1="775" x2="160" y2="790" />
+      
+      <line x1="325" y1="710" x2="350" y2="725" />
+      <line x1="360" y1="680" x2="385" y2="695" />
+      <line x1="395" y1="650" x2="420" y2="665" />
+
+      <line x1="570" y1="625" x2="595" y2="640" />
+      <line x1="605" y1="595" x2="630" y2="610" />
+      <line x1="640" y1="565" x2="665" y2="580" />
+    </g>
+
+    <!-- FLAG AT THE SUMMIT -->
+    <!-- Flagpole -->
+    <rect x="678" y="330" width="5" height="200" fill="#0D0D0D" rx="2" />
+    <circle cx="680.5" cy="330" r="4.5" fill="#D7192D" />
+
+    <!-- White Crisp Flag Flapping to the Right -->
+    <polygon points="683,336 780,365 683,398" fill="#FFFFFF" filter="url(#shadowFilter)" />
+    <!-- Flag subtle shadow crease -->
+    <polygon points="683,336 730,351 683,368" fill="#E8E8E8" />
+  </g>
+
+  <!-- 6. Editorial French Annotations (Placed along the architectural journey) -->
+  
+  <!-- Lower Annotation -->
+  <g transform="translate(440, 930)">
+    <text class="quote-text" font-size="16" opacity="0.8">Le chemin sera</text>
+    <text class="quote-text" font-size="16" opacity="0.8" y="24">souvent sinueux.</text>
+  </g>
+
+  <!-- Mid Annotation on the dark central block -->
+  <g transform="translate(360, 770)">
+    <text class="quote-text" font-size="18">La trajectoire sera peut-être</text>
+    <text class="quote-text" font-size="18" y="26">plus <tspan class="accent-red">longue</tspan> que prévu.</text>
+  </g>
+
+  <!-- High Summit Annotation near the final ascent -->
+  <g transform="translate(525, 590)">
+    <text class="quote-text" font-size="19">Mais <tspan class="accent-red">chaque pas</tspan></text>
+    <text class="quote-text" font-size="19" y="27">compte toujours.</text>
+  </g>
+
+  <!-- 7. Subtle Corner Vignette & Frame Accent -->
+  <rect x="24" y="24" width="752" height="1012" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1" />
+</svg>

@@ -2,12 +2,13 @@
 @use '@/styles/mixins' as *;
 
 .introSection {
-  background-color: $color-white;
-  color: $color-text-dark-primary;
+  background-color: #0b0b0e;
+  color: $color-white;
   padding-top: $space-section;
   padding-bottom: $space-section;
   position: relative;
   z-index: 5;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 
   @include laptop {
     padding-top: $space-3xl;
@@ -19,33 +20,11 @@
   @include container;
 }
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: $space-sm;
-  margin-bottom: $space-xl;
-}
-
-.redLine {
-  width: 32px;
-  height: 2px;
-  background-color: $color-red;
-}
-
-.monoTag {
-  font-family: $font-mono;
-  font-size: 0.8125rem;
-  letter-spacing: 0.12em;
-  color: $color-red;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
 .grid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1.15fr 0.85fr;
   gap: $space-3xl;
-  align-items: flex-start;
+  align-items: center;
 
   @include laptop {
     grid-template-columns: 1fr;
@@ -53,63 +32,223 @@
   }
 }
 
+// --- Left Column ---
+
+.leftCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  margin-bottom: $space-sm;
+}
+
+.monoNumber {
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  color: $color-red;
+  font-weight: 700;
+}
+
+.monoTag {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: #888899;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
 .headline {
   font-family: $font-heading;
-  font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.025em;
-  color: #101010;
+  color: $color-white;
+  margin-bottom: $space-md;
 }
 
-.narrativeCol {
+.bioText {
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.65;
+  color: #a0a0b0;
+  margin-bottom: $space-xl;
+  max-width: 580px;
+}
+
+// --- Stats Row ---
+
+.statsRow {
+  display: flex;
+  align-items: center;
+  gap: $space-lg;
+  padding-top: $space-md;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  @include mobile {
+    gap: $space-md;
+    flex-wrap: wrap;
+  }
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statVal {
+  font-family: $font-heading;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: $color-white;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.statLabel {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: #777788;
+  text-transform: uppercase;
+}
+
+.statDivider {
+  width: 1px;
+  height: 36px;
+  background-color: rgba(255, 255, 255, 0.1);
+
+  @include mobile {
+    display: none;
+  }
+}
+
+// --- Right Column: "EN BREF" Summary Card ---
+
+.rightCol {
+  display: flex;
+  justify-content: flex-end;
+
+  @include laptop {
+    justify-content: stretch;
+  }
+}
+
+.summaryCard {
+  width: 100%;
+  max-width: 480px;
+  background-color: #121215;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: $radius-lg;
+  padding: $space-xl;
   display: flex;
   flex-direction: column;
   gap: $space-md;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+  @include mobile {
+    padding: $space-md;
+  }
 }
 
-.paragraphLead {
-  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
-  line-height: 1.65;
-  color: #222222;
-  font-weight: 500;
-}
-
-.paragraphSecondary {
-  font-size: 0.9rem;
-  line-height: 1.7;
-  color: #555555;
-}
-
-.signatureBox {
-  margin-top: $space-sm;
-  padding: $space-lg;
-  background-color: #eaeaea;
-  border-left: 3px solid $color-red;
-  border-radius: $radius-sm;
+.cardHeader {
   display: flex;
-  flex-direction: column;
-  gap: $space-xs;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: $space-sm;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-.signatureTag {
-  font-family: $font-mono;
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  color: #777777;
-}
-
-.signatureText {
-  font-family: $font-heading;
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: #101010;
-  line-height: 1.4;
-}
-
-.authorTag {
+.cardTag {
   font-family: $font-mono;
   font-size: 0.75rem;
-  color: $color-red;
+  letter-spacing: 0.12em;
+  color: #777788;
   font-weight: 600;
+}
+
+.profileTag {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: #888899;
+  font-weight: 600;
+}
+
+.metaList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.metaRow {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.metaDt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  color: #777788;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.metaIcon {
+  color: $color-red;
+}
+
+.metaDd {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #dddddd;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  margin-top: $space-xs;
+  padding-top: $space-sm;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.whatsappIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-md;
+  background-color: rgba(37, 211, 102, 0.1);
+  border: 1px solid rgba(37, 211, 102, 0.3);
+  color: #25d366;
+  transition: all $duration-fast ease;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: #25d366;
+    border-color: #25d366;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
 }

@@ -19,14 +19,19 @@
   position: relative;
   overflow: hidden;
   padding: $space-3xl $space-2xl;
-  background-color: #161616;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #8b0d1a;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    radial-gradient(circle at 50% 20%, #d7192d 0%, #700611 100%);
+  background-size: 38px 38px, 38px 38px, 100% 100%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: $radius-lg;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 50px rgba(215, 25, 45, 0.3);
 
   @include tablet {
     padding: $space-2xl $space-md;
@@ -60,14 +65,15 @@
   font-family: $font-mono;
   font-size: 0.75rem;
   letter-spacing: 0.12em;
-  color: #888888;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
 }
 
 .statusBadge {
   font-family: $font-mono;
   font-size: 0.6875rem;
   letter-spacing: 0.08em;
-  color: #38a169;
+  color: #a7f3d0;
   font-weight: 700;
 }
 
@@ -76,13 +82,14 @@
   font-size: clamp(1.5rem, 2.6vw, 2.15rem);
   font-weight: 800;
   letter-spacing: -0.025em;
-  color: $color-white;
+  color: #ffffff;
   margin-bottom: $space-sm;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .subtitle {
-  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
-  color: #aaaaaa;
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  color: rgba(255, 255, 255, 0.9);
   max-width: 600px;
   margin-bottom: $space-xl;
   line-height: 1.6;
@@ -94,4 +101,36 @@
   gap: $space-md;
   flex-wrap: wrap;
   justify-content: center;
+
+  @include mobile {
+    flex-direction: column;
+    width: 100%;
+
+    a, button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+.whatsappIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: #25d366;
+  border-radius: $radius-md;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: all $duration-fast ease;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: #20bd5a;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
 }

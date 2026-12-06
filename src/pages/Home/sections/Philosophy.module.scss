@@ -77,11 +77,15 @@
   transition: all $duration-normal $ease-out-expo;
 
   &:hover {
-    border-color: $color-red;
-    background-color: rgba(215, 25, 45, 0.08);
+    border-color: rgba(215, 25, 45, 0.4);
+    background-color: rgba(215, 25, 45, 0.06);
+    transform: translateY(-3px);
 
-    .stepArt {
-      transform: scale(1.06);
+    .stepIconWrap {
+      border-color: $color-red;
+      background-color: rgba(215, 25, 45, 0.15);
+      color: $color-white;
+      box-shadow: 0 0 16px rgba(215, 25, 45, 0.3);
     }
 
     .stepLine {
@@ -94,29 +98,26 @@
   }
 }
 
-.stepArtWrap {
-  width: 100%;
-  max-width: 130px;
-  height: 70px;
-  border-radius: $radius-sm;
-  overflow: hidden;
-  margin-bottom: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.stepArt {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform $duration-normal $ease-out-expo;
+.stepIconWrap {
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-md;
+  background-color: #171717;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-red;
+  margin-bottom: $space-xs;
+  transition: all $duration-normal $ease-out-expo;
 }
 
 .stepIndex {
   font-family: $font-mono;
-  font-size: 0.8125rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
   font-weight: 700;
-  color: $color-red;
+  color: #ff5e70;
 }
 
 .stepLine {
@@ -130,5 +131,104 @@
   font-family: $font-heading;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #c0c0c0;
+  color: $color-white;
+}
+
+.stepDesc {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: #888888;
+  margin-top: 4px;
+}
+
+// Editorial Poster Showcase inspired by Earn the Flag
+.flagBanner {
+  margin-top: $space-3xl;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: $space-2xl;
+  padding: $space-2xl;
+  background-color: #140305;
+  background-image: 
+    linear-gradient(to right, rgba(215, 25, 45, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(215, 25, 45, 0.15) 1px, transparent 1px),
+    radial-gradient(circle at 10% 50%, rgba(215, 25, 45, 0.25) 0%, transparent 60%);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
+  border: 1px solid rgba(215, 25, 45, 0.35);
+  border-radius: $radius-lg;
+  text-align: left;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(215, 25, 45, 0.15);
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    padding: $space-xl $space-md;
+    text-align: center;
+  }
+}
+
+.flagContent {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.flagBadge {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: $color-red;
+  font-weight: 700;
+}
+
+.flagTitle {
+  font-family: $font-heading;
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.flagText {
+  font-size: 1.05rem;
+  color: #d1d5db;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.flagMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  letter-spacing: 0.08em;
+
+  @include tablet {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+.flagPosterWrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flagPoster {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  border-radius: $radius-md;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.85), 0 0 30px rgba(215, 25, 45, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: block;
+  transition: transform $duration-normal $ease-out-expo, box-shadow $duration-normal ease;
+
+  &:hover {
+    transform: scale(1.025) translateY(-6px);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.9), 0 0 45px rgba(215, 25, 45, 0.5);
+  }
 }

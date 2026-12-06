@@ -1,54 +1,132 @@
-import React from 'react';
-import { homeTexts } from '@/data/personal';
+import React, { useState } from 'react';
+import { ArrowRight, FileText, MapPin, GraduationCap, Award, Briefcase, Cpu } from 'lucide-react';
+import { WhatsappIcon } from '@/components/ui/Icons';
+import { personalInfo, stats } from '@/data/personal';
+import { Button } from '@/components/ui/Button/Button';
+import { CVModal } from '@/components/ui/CVModal/CVModal';
 import { ScrollReveal } from '@/components/animations/ScrollReveal/ScrollReveal';
 import styles from './Introduction.module.scss';
 
 export const Introduction: React.FC = () => {
+  const [isCVOpen, setIsCVOpen] = useState(false);
+
   return (
-    <section className={styles.introSection}>
+    <section className={styles.introSection} id="a-propos">
       <div className={styles.container}>
-        {/* Top Editorial Label */}
-        <ScrollReveal direction="down">
-          <div className={styles.eyebrow}>
-            <span className={styles.redLine} />
-            <span className={styles.monoTag}>[ {homeTexts.introduction.eyebrow} ]</span>
-          </div>
-        </ScrollReveal>
-
         <div className={styles.grid}>
-          {/* Left Column: Giant Editorial Statement */}
-          <ScrollReveal direction="right" delay={0.1}>
-            <h2 className={styles.headline}>
-              « {homeTexts.introduction.title} »
-            </h2>
-          </ScrollReveal>
+          {/* Left Column: Vision & Key Metrics */}
+          <div className={styles.leftCol}>
+            <ScrollReveal direction="down">
+              <div className={styles.eyebrow}>
+                <span className={styles.monoNumber}>02</span>
+                <span className={styles.monoTag}>À PROPOS</span>
+              </div>
+            </ScrollReveal>
 
-          {/* Right Column: Narrative Paragraphs & Signature */}
-          <div className={styles.narrativeCol}>
+            <ScrollReveal direction="up" delay={0.1}>
+              <h2 className={styles.headline}>
+                Résoudre des problèmes réels par le code.
+              </h2>
+            </ScrollReveal>
+
+            <ScrollReveal direction="up" delay={0.15}>
+              <p className={styles.bioText}>
+                Étudiant en fin de cycle à l'UGANC, spécialisé en fullstack et IA. Axé sur la robustesse, la simplicité et le déploiement en production.
+              </p>
+            </ScrollReveal>
+
+            {/* 3 Direct Impact Metrics */}
+            <ScrollReveal direction="up" delay={0.25}>
+              <div className={styles.statsRow}>
+                <div className={styles.statItem}>
+                  <span className={styles.statVal}>06</span>
+                  <span className={styles.statLabel}>Projets</span>
+                </div>
+                <div className={styles.statDivider} />
+                <div className={styles.statItem}>
+                  <span className={styles.statVal}>19</span>
+                  <span className={styles.statLabel}>Technologies</span>
+                </div>
+                <div className={styles.statDivider} />
+                <div className={styles.statItem}>
+                  <span className={styles.statVal}>01</span>
+                  <span className={styles.statLabel}>Distinction</span>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+
+          {/* Right Column: "En bref" Executive Card */}
+          <div className={styles.rightCol}>
             <ScrollReveal direction="left" delay={0.2}>
-              <p className={styles.paragraphLead}>
-                {homeTexts.introduction.paragraphs[0]}
-              </p>
-            </ScrollReveal>
+              <div className={styles.summaryCard}>
+                <div className={styles.cardHeader}>
+                  <span className={styles.cardTag}>En bref</span>
+                  <span className={styles.profileTag}>Mamadou Touré</span>
+                </div>
 
-            <ScrollReveal direction="left" delay={0.3}>
-              <p className={styles.paragraphSecondary}>
-                {homeTexts.introduction.paragraphs[1]}
-              </p>
-            </ScrollReveal>
+                <dl className={styles.metaList}>
+                  <div className={styles.metaRow}>
+                    <dt className={styles.metaDt}>
+                      <MapPin size={14} className={styles.metaIcon} />
+                      <span>Basé à</span>
+                    </dt>
+                    <dd className={styles.metaDd}>Conakry, Guinée</dd>
+                  </div>
 
-            <ScrollReveal direction="left" delay={0.4}>
-              <div className={styles.signatureBox}>
-                <span className={styles.signatureTag}>APPROCHE ARCHITECTURALE</span>
-                <p className={styles.signatureText}>
-                  « {homeTexts.introduction.signature} »
-                </p>
-                <span className={styles.authorTag}>— Mamadou Touré</span>
+                  <div className={styles.metaRow}>
+                    <dt className={styles.metaDt}>
+                      <GraduationCap size={14} className={styles.metaIcon} />
+                      <span>Formation</span>
+                    </dt>
+                    <dd className={styles.metaDd}>Licence Dév. Logiciel · UGANC (2023–2026)</dd>
+                  </div>
+
+                  <div className={styles.metaRow}>
+                    <dt className={styles.metaDt}>
+                      <Cpu size={14} className={styles.metaIcon} />
+                      <span>Spécialité</span>
+                    </dt>
+                    <dd className={styles.metaDd}>Fullstack, Backend Django &amp; IA appliquée</dd>
+                  </div>
+
+                  <div className={styles.metaRow}>
+                    <dt className={styles.metaDt}>
+                      <Award size={14} className={styles.metaIcon} />
+                      <span>Distinction</span>
+                    </dt>
+                    <dd className={styles.metaDd}>3e Prix Orange Summer Challenge 2026</dd>
+                  </div>
+                </dl>
+
+                {/* Card Quick Actions */}
+                <div className={styles.cardActions}>
+                  <Button
+                    variant="primary"
+                    size="md"
+                    onClick={() => setIsCVOpen(true)}
+                    icon={<FileText size={15} />}
+                  >
+                    Consulter mon CV
+                  </Button>
+                  <a
+                    href="https://wa.me/224621511877"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.whatsappIconBtn}
+                    title="Discuter sur WhatsApp"
+                    aria-label="Discuter sur WhatsApp"
+                  >
+                    <WhatsappIcon size={18} />
+                  </a>
+                </div>
               </div>
             </ScrollReveal>
           </div>
         </div>
       </div>
+
+      <CVModal isOpen={isCVOpen} onClose={() => setIsCVOpen(false)} />
     </section>
   );
 };

@@ -8,10 +8,13 @@
   display: flex;
   align-items: center;
   position: relative;
-  background-color: $color-black;
+  background-color: #0e0e0e;
   background-image: 
-    radial-gradient(circle at 10% 30%, rgba(215, 25, 45, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 90% 70%, rgba(215, 25, 45, 0.05) 0%, transparent 40%);
+    linear-gradient(to right, rgba(215, 25, 45, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(215, 25, 45, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 80% 25%, rgba(215, 25, 45, 0.16) 0%, transparent 55%),
+    radial-gradient(circle at 20% 75%, rgba(215, 25, 45, 0.08) 0%, transparent 50%);
+  background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%;
 
   @include laptop {
     padding-top: 110px;
@@ -38,99 +41,59 @@
   gap: $space-md;
 }
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: $space-sm;
-  flex-wrap: wrap;
-}
-
-.badgePulse {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: $font-mono;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  padding: 6px 14px;
-  border-radius: $radius-full;
-  background-color: rgba(215, 25, 45, 0.1);
-  border: 1px solid rgba(215, 25, 45, 0.3);
-  color: #ff5e70;
-  font-weight: 600;
-}
-
-.pulseDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: $color-red;
-  box-shadow: 0 0 10px $color-red;
-  animation: pulseGlow 2s infinite ease-in-out;
-}
-
-.monoDivider {
-  color: #444444;
-  font-family: $font-mono;
-  font-size: 0.75rem;
-}
-
-.monoLocation {
-  font-family: $font-mono;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  color: #888888;
-  text-transform: uppercase;
+.greeting {
+  font-family: $font-heading;
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 500;
+  color: #ff5266;
+  letter-spacing: -0.01em;
+  margin: 0;
 }
 
 .title {
   font-family: $font-heading;
-  font-size: clamp(1.95rem, 3.2vw, 2.75rem);
+  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.05;
   letter-spacing: -0.03em;
   color: $color-white;
-}
-
-.titleAccent {
-  display: inline-block;
-  color: #e5e5e5;
-}
-
-.redDot {
-  color: $color-red;
+  margin: 0;
 }
 
 .position {
-  font-family: $font-body;
-  font-size: clamp(0.95rem, 1.25vw, 1.1rem);
-  font-weight: 500;
-  color: #a8a8a8;
-  line-height: 1.45;
-  max-width: 580px;
+  font-family: $font-mono;
+  font-size: clamp(0.8125rem, 1vw, 0.9375rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #ff7588;
+  text-transform: uppercase;
+  margin: 0;
 }
 
-.sloganBox {
-  margin-top: $space-xs;
-  padding-left: $space-md;
-  border-left: 2px solid $color-red;
-  display: flex;
-  flex-direction: column;
+.leadDescription {
+  font-size: clamp(0.95rem, 1.2vw, 1.0625rem);
+  line-height: 1.65;
+  color: #b0b0c0;
+  max-width: 560px;
+  margin: 0;
+}
+
+.locationBadge {
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: #9999a8;
+  padding: 4px 10px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: $radius-full;
+  width: fit-content;
 }
 
-.slogan {
-  font-family: $font-heading;
-  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
-  font-weight: 700;
-  color: $color-white;
-  line-height: 1.35;
-}
-
-.description {
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: $color-text-secondary;
+.locationIcon {
+  color: $color-red;
 }
 
 .actions {
@@ -138,129 +101,74 @@
   align-items: center;
   gap: $space-md;
   flex-wrap: wrap;
-  margin-top: $space-sm;
-}
-
-.availabilityStrip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.8125rem;
-  color: #777777;
   margin-top: $space-xs;
 }
 
-.availabilityIcon {
-  color: $color-red;
-  flex-shrink: 0;
-}
-
-// Portrait composition
+// Modern Borderless & Frameless Portrait Integration
 .portraitWrapper {
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
 }
 
 .revealBox {
   width: 100%;
-  max-width: 440px;
+  max-width: 460px;
+  display: flex;
+  justify-content: center;
 }
 
-.portraitFrame {
+.photoContainer {
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 3.9;
-  border-radius: $radius-md;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 
-    0 24px 60px rgba(0, 0, 0, 0.9), 
-    0 0 45px rgba(215, 25, 45, 0.18),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  background: radial-gradient(circle at 50% 35%, #2a2a2a 0%, #161616 70%, #0d0d0d 100%);
+  max-width: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.photoAmbientGlow {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(215, 25, 45, 0.28) 0%, rgba(215, 25, 45, 0.08) 50%, transparent 75%);
+  filter: blur(32px);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .portraitImg {
+  position: relative;
+  z-index: 2;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
-  filter: contrast(1.04) brightness(1.03);
+  height: auto;
+  max-height: 540px;
+  object-fit: contain;
   display: block;
-  transition: transform 0.6s $ease-out-expo;
+  filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.8)) contrast(1.04) brightness(1.02);
+  
+  // Smooth organic fade at the bottom so the bust merges gracefully into the page
+  mask-image: linear-gradient(to bottom, black 0%, black 82%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 82%, transparent 98%);
+
+  transition: transform 0.6s $ease-out-expo, filter 0.6s ease;
 
   &:hover {
-    transform: scale(1.03);
+    transform: translateY(-4px) scale(1.015);
+    filter: drop-shadow(0 24px 45px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 30px rgba(215, 25, 45, 0.15)) contrast(1.05) brightness(1.03);
+  }
+
+  @include laptop {
+    max-height: 440px;
+  }
+
+  @include mobile {
+    max-height: 380px;
   }
 }
 
-.portraitBadge {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
-  right: 16px;
-  padding: 12px 16px;
-  background-color: rgba(16, 16, 16, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: $radius-sm;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  z-index: 3;
-}
-
-.badgeLabel {
-  font-family: $font-mono;
-  font-size: 0.6875rem;
-  color: #777777;
-  letter-spacing: 0.1em;
-}
-
-.badgeName {
-  font-family: $font-heading;
-  font-size: 0.875rem;
-  font-weight: 800;
-  color: $color-red;
-  letter-spacing: 0.08em;
-}
-
-// Architectural corners
-.corner {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  z-index: 4;
-  border-color: $color-red;
-  pointer-events: none;
-}
-
-.cornerTL {
-  top: 10px;
-  left: 10px;
-  border-top: 2px solid $color-red;
-  border-left: 2px solid $color-red;
-}
-
-.cornerTR {
-  top: 10px;
-  right: 10px;
-  border-top: 2px solid $color-red;
-  border-right: 2px solid $color-red;
-}
-
-.cornerBL {
-  bottom: 10px;
-  left: 10px;
-  border-bottom: 2px solid $color-red;
-  border-left: 2px solid $color-red;
-}
-
-.cornerBR {
-  bottom: 10px;
-  right: 10px;
-  border-bottom: 2px solid $color-red;
-  border-right: 2px solid $color-red;
-}

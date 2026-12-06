@@ -33,7 +33,7 @@ export const projects: Project[] = [
       },
       {
         type: 'github',
-        url: 'https://github.com/mamadou07toure07-ai/ImmoGN_Officiel',
+        url: 'https://github.com/mamadou07toure-ai/ImmoGN_Officiel',
         label: 'Code source',
       },
     ],
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     id: 'banana-guard',
     name: 'BananaGuard',
     shortDescription:
-      'Application d\'assistance agronomique et de vision par ordinateur pour le diagnostic et la protection des cultures face aux pathologies végétales.',
+      'Application d\'assistance agronomique dédiée au diagnostic précoce et à la protection ciblée des cultures face aux pathologies végétales.',
     category: ['all', 'ai', 'mobile'],
     technologies: [
       'Python',
@@ -140,43 +140,6 @@ export const projects: Project[] = [
     featured: true,
     order: 6,
     year: 2026,
-  },
-  {
-    id: 'camo-connect',
-    name: 'CAMO Connect',
-    shortDescription:
-      'Solution numérique de connectivité et de facilitation des échanges entre acteurs communautaires et professionnels.',
-    category: ['all', 'mobile', 'platform'],
-    technologies: [
-      'React Native',
-      'Node.js',
-      'PostgreSQL',
-    ],
-    image: '/assets/projects/camo-connect.svg',
-    imageAlt: 'Application mobile CAMO Connect',
-    links: [],
-    featured: false,
-    order: 7,
-    year: 2025,
-  },
-  {
-    id: 'dhightzone',
-    name: 'DHightZone',
-    shortDescription:
-      'Espace numérique et plateforme applicative orientée services et valorisation de solutions technologiques.',
-    category: ['all', 'web', 'platform'],
-    technologies: [
-      'React',
-      'JavaScript',
-      'Python',
-      'Django REST Framework',
-    ],
-    image: '/assets/projects/dhightzone.svg',
-    imageAlt: 'Plateforme web DHightZone',
-    links: [],
-    featured: false,
-    order: 8,
-    year: 2025,
   },
 ];
 

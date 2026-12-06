@@ -1,0 +1,676 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.section {
+  padding-top: $space-section;
+  padding-bottom: $space-section;
+  background-color: #0c0c0c;
+  background-image: 
+    linear-gradient(to right, rgba(215, 25, 45, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(215, 25, 45, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 15% 20%, rgba(215, 25, 45, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(215, 25, 45, 0.12) 0%, transparent 45%);
+  background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+  position: relative;
+  overflow: hidden;
+
+  @include laptop {
+    padding-top: $space-3xl;
+    padding-bottom: $space-3xl;
+  }
+}
+
+.container {
+  @include container;
+}
+
+// Header
+.header {
+  margin-bottom: $space-3xl;
+  max-width: 980px;
+
+  @include tablet {
+    margin-bottom: $space-2xl;
+  }
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  margin-bottom: $space-sm;
+}
+
+.redIndicator {
+  width: 24px;
+  height: 2px;
+  background-color: $color-red;
+}
+
+.sectionNumber {
+  font-family: $font-mono;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: $color-red;
+}
+
+.monoTag {
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  color: $color-red;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  line-height: 1.25;
+  margin-bottom: $space-md;
+}
+
+.subtitle {
+  font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+  line-height: 1.7;
+  color: #b0b0b0;
+  max-width: 860px;
+}
+
+// Real Photo Single Feature Showcase (Human & AI Mastery)
+.photoShowcase {
+  margin-bottom: $space-3xl;
+}
+
+.singleFeatureCard {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  background-color: #151515;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+  transition: border-color $duration-normal $ease-out-expo;
+
+  &:hover {
+    border-color: rgba(215, 25, 45, 0.4);
+
+    .realPhoto {
+      transform: scale(1.03);
+    }
+  }
+
+  @include laptop {
+    grid-template-columns: 1fr;
+  }
+}
+
+.featureImageWrap {
+  position: relative;
+  width: 100%;
+  min-height: 260px;
+  max-height: 300px;
+  background-color: #0c0c0c;
+  overflow: hidden;
+
+  @include laptop {
+    min-height: 220px;
+    max-height: 260px;
+  }
+}
+
+.realPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform $duration-slow $ease-out-expo;
+  filter: contrast(1.05) brightness(0.98);
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.photoOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(14, 14, 14, 0.85) 100%
+  );
+  pointer-events: none;
+}
+
+.imageBadge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-family: $font-mono;
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  background-color: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e5e5e5;
+  border-radius: $radius-sm;
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+.featureContent {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #141414;
+
+  @include tablet {
+    padding: 16px;
+  }
+}
+
+.captionBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  margin-bottom: 6px;
+}
+
+.captionBadge {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: #ff5e70;
+  background-color: rgba(215, 25, 45, 0.12);
+  border: 1px solid rgba(215, 25, 45, 0.3);
+  padding: 3px 8px;
+  border-radius: $radius-sm;
+  font-weight: 700;
+}
+
+.badgeSub {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  color: #777777;
+}
+
+.featureTitle {
+  font-family: $font-heading;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.featureLead {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #d1d1d1;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.featureDesc {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: #949494;
+  margin-bottom: $space-md;
+}
+
+.featurePillars {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  flex-wrap: wrap;
+  padding-top: $space-md;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pillarItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: #cccccc;
+}
+
+.pillarIcon {
+  color: $color-red;
+}
+
+// ============================================================
+// DYNAMIC INTERACTIVE PIPELINE
+// ============================================================
+.dynamicPipeline {
+  margin-bottom: $space-2xl;
+}
+
+.pipelineNav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: $space-md;
+  position: relative;
+
+  @include laptop {
+    gap: 6px;
+  }
+
+  @include tablet {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    gap: 8px;
+  }
+}
+
+.navItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: #141416;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: $radius-md;
+  padding: 12px 10px;
+  cursor: pointer;
+  position: relative;
+  transition: all $duration-normal $ease-out-expo;
+  outline: none;
+
+  &:hover {
+    background-color: #1a1a1e;
+    border-color: rgba(255, 255, 255, 0.16);
+    transform: translateY(-2px);
+  }
+
+  @include tablet {
+    min-width: 130px;
+    flex-shrink: 0;
+  }
+}
+
+.navItemActive {
+  background: linear-gradient(180deg, rgba(215, 25, 45, 0.14) 0%, #161619 100%);
+  border-color: rgba(215, 25, 45, 0.6);
+  box-shadow: 0 4px 20px rgba(215, 25, 45, 0.16);
+
+  .navNode {
+    background-color: $color-red;
+    border-color: $color-red;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(215, 25, 45, 0.6);
+  }
+
+  .navStepNum {
+    color: #ff5266;
+  }
+
+  .navStepTitle {
+    color: #ffffff;
+  }
+}
+
+.navItemPassed {
+  border-color: rgba(255, 255, 255, 0.12);
+
+  .navNode {
+    background-color: rgba(215, 25, 45, 0.15);
+    border-color: rgba(215, 25, 45, 0.35);
+    color: #ff6677;
+  }
+}
+
+.navNode {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #1e1e24;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888899;
+  margin-bottom: 8px;
+  transition: all $duration-fast ease;
+}
+
+.navIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navLabelWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navStepNum {
+  font-family: $font-mono;
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  color: #777788;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: color $duration-fast ease;
+}
+
+.navStepTitle {
+  font-family: $font-heading;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #aaaaaa;
+  line-height: 1.25;
+  transition: color $duration-fast ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+// Active Step Display Panel
+.stepDisplayPanel {
+  background-color: #131316;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: $radius-lg;
+  padding: 24px 28px;
+  position: relative;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.3s ease-out;
+
+  @include tablet {
+    padding: 18px 16px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-md;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 20px;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+.panelBadgeGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.panelPhaseBadge {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  color: #ffffff;
+  background-color: $color-red;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.panelSubBadge {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: #888899;
+  text-transform: uppercase;
+}
+
+.stepControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stepControlBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: $radius-full;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cccccc;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all $duration-fast ease;
+
+  &:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}
+
+.stepControlBtnNext {
+  background-color: rgba(215, 25, 45, 0.15);
+  border-color: rgba(215, 25, 45, 0.35);
+  color: #ff6677;
+
+  &:hover:not(:disabled) {
+    background-color: $color-red;
+    border-color: $color-red;
+    color: #ffffff;
+  }
+}
+
+.panelBodyGrid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 28px;
+  align-items: start;
+
+  @include laptop {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.panelNarrative {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.activeStepTitle {
+  font-family: $font-heading;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.activeStepTagline {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #ff6677;
+  font-style: italic;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.activeStepDesc {
+  font-size: 0.84375rem;
+  color: #a0a0ab;
+  line-height: 1.6;
+  margin: 4px 0 10px 0;
+}
+
+.activePrinciplesWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.activeSectionLabel {
+  font-family: $font-mono;
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  color: #777788;
+  font-weight: 700;
+}
+
+.activePrinciplesList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.activePrinciplePill {
+  font-family: $font-mono;
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #dddddd;
+}
+
+.panelDeliverables {
+  display: flex;
+  flex-direction: column;
+}
+
+.deliverablesCard {
+  background-color: #0e0e11;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: $radius-md;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.deliverablesLabel {
+  font-family: $font-mono;
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  color: #ff5266;
+  font-weight: 700;
+}
+
+.activeDeliverableList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.activeDeliverableItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.8125rem;
+  color: #cccccc;
+  line-height: 1.45;
+}
+
+.checkIconWrap {
+  color: $color-red;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+// Engineer Manifesto Quote
+.manifestoCard {
+  padding: $space-2xl;
+  background-color: #160305;
+  background-image: 
+    linear-gradient(to right, rgba(215, 25, 45, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(215, 25, 45, 0.15) 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, rgba(215, 25, 45, 0.22) 0%, transparent 70%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+  border: 1px solid rgba(215, 25, 45, 0.35);
+  border-radius: $radius-lg;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 40px rgba(215, 25, 45, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-md;
+
+  @include tablet {
+    padding: $space-xl $space-md;
+  }
+}
+
+.manifestoBadge {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: $color-red;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.manifestoQuote {
+  font-family: $font-heading;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.5;
+  max-width: 880px;
+}
+
+.manifestoMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  color: #c0c0c0;
+
+  @include mobile {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+.authorName {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.authorRole {
+  color: $color-red;
+}

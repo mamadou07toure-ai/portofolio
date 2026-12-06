@@ -75,7 +75,7 @@ export const SEOHead: React.FC = () => {
         name: 'Université Gamal Abdel Nasser de Conakry (UGANC)',
       },
       sameAs: [
-        'https://github.com/mamadou07toure07-ai',
+        'https://github.com/mamadou07toure-ai',
       ],
       knowsAbout: [
         'Software Architecture',

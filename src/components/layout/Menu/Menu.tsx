@@ -65,10 +65,9 @@ export const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
               </div>
 
               <div className={styles.contactBlock}>
-                <span className={styles.monoHeading}>DISPONIBILITÉ</span>
+                <span className={styles.monoHeading}>CONTACT &amp; LOCALISATION</span>
                 <p className={styles.statusText}>
-                  <span className={styles.statusDot} />
-                  {personalInfo.availability}
+                  Conakry, Guinée
                 </p>
                 <div className={styles.socialRow}>
                   {socialLinks.map((s) => (

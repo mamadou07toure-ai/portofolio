@@ -25,7 +25,7 @@
   top: 0;
   z-index: 1010;
   width: 100%;
-  max-width: 900px;
+  max-width: 1000px;
   background-color: #1a1a1a;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: $radius-md;
@@ -127,311 +127,32 @@
   }
 }
 
-// Paper Sheet Layout (Swiss/Editorial CV)
-.paperSheet {
+// PDF Container and Frame
+.pdfContainer {
   width: 100%;
-  max-width: 900px;
-  background-color: #ffffff;
-  color: #1a1a1a;
+  max-width: 1000px;
+  height: 85vh;
+  min-height: 620px;
+  background-color: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: $radius-md;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
-  padding: 48px 56px;
-  font-family: $font-body;
-  line-height: 1.5;
-  margin-bottom: $space-2xl;
-
-  @include tablet {
-    padding: 32px 28px;
-  }
-
-  @include mobile {
-    border-radius: 0;
-    padding: 24px 18px;
-  }
-}
-
-// CV Header
-.cvHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $space-lg;
-  padding-bottom: 28px;
-  border-bottom: 2px solid #1a1a1a;
-  margin-bottom: 28px;
-
-  @include mobile {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 16px;
-  }
-}
-
-.cvHeaderLeft {
-  flex: 1;
-}
-
-.cvName {
-  font-family: $font-heading;
-  font-size: 2.25rem;
-  font-weight: 800;
-  color: #111111;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-  margin-bottom: 6px;
-
-  @include mobile {
-    font-size: 1.75rem;
-  }
-}
-
-.cvTitle {
-  font-family: $font-heading;
-  font-size: 1rem;
-  font-weight: 700;
-  color: $color-red;
-  letter-spacing: -0.01em;
-  margin-bottom: 12px;
-}
-
-.cvContactList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  font-size: 0.8125rem;
-  color: #555555;
-  font-family: $font-mono;
-}
-
-.cvContactItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.cvPhotoWrap {
-  width: 100px;
-  height: 100px;
-  border-radius: $radius-md;
   overflow: hidden;
-  border: 2px solid $color-red;
-  flex-shrink: 0;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  margin-bottom: $space-md;
+
+  @include mobile {
+    height: 82vh;
+    min-height: 480px;
+    border-radius: 0;
+  }
 }
 
-.cvPhoto {
+.pdfFrame {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
-}
-
-// CV Content Layout (2 Columns)
-.cvGrid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 36px;
-
-  @include tablet {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-}
-
-.sectionBlock {
-  margin-bottom: 24px;
-}
-
-.sectionHeading {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: $font-heading;
-  font-size: 0.9375rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: #111111;
-  text-transform: uppercase;
-  border-bottom: 1.5px solid #eaeaea;
-  padding-bottom: 6px;
-  margin-bottom: 14px;
-}
-
-.headingRedBar {
-  width: 4px;
-  height: 14px;
-  background-color: $color-red;
-  border-radius: 2px;
-}
-
-// Profile narrative
-.profileText {
-  font-size: 0.875rem;
-  line-height: 1.65;
-  color: #444444;
-}
-
-// Experience & Projects
-.projectItem {
-  margin-bottom: 18px;
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-}
-
-.itemHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 3px;
-}
-
-.itemTitle {
-  font-family: $font-heading;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: #111111;
-}
-
-.itemPeriod {
-  font-family: $font-mono;
-  font-size: 0.75rem;
-  color: #888888;
-  font-weight: 600;
-}
-
-.itemRole {
-  font-size: 0.78125rem;
-  font-weight: 600;
-  color: $color-red;
-  margin-bottom: 4px;
-}
-
-.itemDesc {
-  font-size: 0.8125rem;
-  line-height: 1.55;
-  color: #555555;
-  margin-bottom: 6px;
-}
-
-.itemTechPillList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.itemTechPill {
-  font-family: $font-mono;
-  font-size: 0.65625rem;
-  background-color: #f2f2f2;
-  color: #333333;
-  padding: 2px 6px;
-  border-radius: 3px;
-}
-
-// Competencies & Skills
-.skillGroup {
-  margin-bottom: 14px;
-}
-
-.skillGroupTitle {
-  font-family: $font-mono;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: $color-red;
-  margin-bottom: 6px;
-  text-transform: uppercase;
-}
-
-.skillPills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.skillBadge {
-  font-size: 0.75rem;
-  background-color: #f5f5f5;
-  border: 1px solid #e5e5e5;
-  color: #222222;
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-weight: 500;
-}
-
-// Distinction box
-.distinctionBox {
-  background-color: #fdf5f5;
-  border-left: 3px solid $color-red;
-  padding: 10px 14px;
-  border-radius: 0 4px 4px 0;
-  margin-bottom: 12px;
-}
-
-.distinctionTitle {
-  font-family: $font-heading;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: #111111;
-}
-
-.distinctionSub {
-  font-size: 0.75rem;
-  color: #666666;
-  margin-top: 2px;
-}
-
-// Footer inside paper
-.cvPaperFooter {
-  margin-top: 32px;
-  padding-top: 16px;
-  border-top: 1px solid #eeeeee;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: $font-mono;
-  font-size: 0.6875rem;
-  color: #999999;
-
-  @include mobile {
-    flex-direction: column;
-    gap: 8px;
-    align-items: flex-start;
-  }
-}
-
-.verifiedStamp {
-  color: $color-red;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
-// Print Specific Styles
-@media print {
-  body {
-    background: white !important;
-    color: black !important;
-  }
-
-  .topBar,
-  .overlay::before,
-  :global(#root > *:not(.cvModalRoot)) {
-    display: none !important;
-  }
-
-  .overlay {
-    position: static !important;
-    background: transparent !important;
-    padding: 0 !important;
-  }
-
-  .paperSheet {
-    box-shadow: none !important;
-    max-width: 100% !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-  }
+  border: none;
+  display: block;
+  background-color: #2b2b2b;
 }
 
 @keyframes fadeIn {

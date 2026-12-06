@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Send } from 'lucide-react';
+import { WhatsappIcon } from '@/components/ui/Icons';
 import { homeTexts } from '@/data/personal';
 import { Button } from '@/components/ui/Button/Button';
 import { ScrollReveal } from '@/components/animations/ScrollReveal/ScrollReveal';
@@ -13,16 +14,17 @@ export const CallToAction: React.FC = () => {
           {/* Architectural Accents */}
           <div className={styles.accentGlow} />
           <div className={styles.topBar}>
-            <span className={styles.monoTag}>// PRÊT POUR LE PROCHAIN DÉFI</span>
-            <span className={styles.statusBadge}>● DISPONIBLE</span>
+            <span className={styles.monoTag}>COLLABORATION &amp; CONTACT</span>
           </div>
 
           <ScrollReveal direction="up" delay={0.1}>
-            <h2 className={styles.title}>{homeTexts.cta.title}</h2>
+            <h2 className={styles.title}>Un projet ou une opportunité ?</h2>
           </ScrollReveal>
 
           <ScrollReveal direction="up" delay={0.2}>
-            <p className={styles.subtitle}>{homeTexts.cta.text}</p>
+            <p className={styles.subtitle}>
+              Disponible pour échanger sur vos défis techniques et construire des solutions concrètes.
+            </p>
           </ScrollReveal>
 
           <ScrollReveal direction="up" delay={0.3}>
@@ -30,19 +32,21 @@ export const CallToAction: React.FC = () => {
               <Button
                 to="/contact"
                 variant="primary"
-                size="lg"
-                icon={<Send size={18} />}
+                size="md"
+                icon={<Send size={16} />}
               >
-                {homeTexts.cta.button}
+                Envoyer un message
               </Button>
-              <Button
-                to="/projets"
-                variant="secondary"
-                size="lg"
-                icon={<ArrowRight size={18} />}
+              <a
+                href="https://wa.me/224621511877"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.whatsappIconBtn}
+                title="Discuter sur WhatsApp"
+                aria-label="Discuter sur WhatsApp"
               >
-                Explorer mes travaux
-              </Button>
+                <WhatsappIcon size={20} />
+              </a>
             </div>
           </ScrollReveal>
         </div>

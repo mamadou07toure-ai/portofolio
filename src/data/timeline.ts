@@ -17,7 +17,6 @@ export const timelineEvents: TimelineEvent[] = [
       'Conception, développement solo et déploiement en production de GALLEGN (gallegn.com), plateforme immobilière innovante.',
       'Conception et développement de solutions à impact : BananaGuard, Chatbot CI-UGANC, Dev_Mapping et Smart e-Mairie.',
       'Lancement de l\'initiative entrepreneuriale HubDigital (solutions digitales, applications et e-commerce).',
-      'Candidature au Reverse Engineering Bootcamp 2026 (UNIPOD).',
     ],
     type: 'achievement',
   },

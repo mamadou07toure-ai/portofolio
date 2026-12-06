@@ -9,7 +9,7 @@ export const Stats: React.FC = () => {
       <div className={styles.container}>
         <ScrollReveal direction="down">
           <div className={styles.header}>
-            <span className={styles.monoTag}>// INDICATEURS VÉRIFIÉS</span>
+            <span className={styles.monoTag}>INDICATEURS VÉRIFIÉS</span>
             <h2 className={styles.title}>En quelques chiffres</h2>
           </div>
         </ScrollReveal>
