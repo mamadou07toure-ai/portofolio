@@ -34,10 +34,26 @@ export const ContactForm: React.FC = () => {
       return;
     }
 
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName) {
+      setErrorMessage('Veuillez renseigner votre nom complet.');
+      setStatus('error');
+      return;
+    }
+
     // Basic email validation regex
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
+    if (!emailRegex.test(trimmedEmail)) {
       setErrorMessage('Veuillez renseigner une adresse e-mail valide.');
+      setStatus('error');
+      return;
+    }
+
+    if (!trimmedMessage) {
+      setErrorMessage('Veuillez rédiger votre message avant l\'envoi.');
       setStatus('error');
       return;
     }
@@ -48,7 +64,7 @@ export const ContactForm: React.FC = () => {
     // Web3Forms API Integration
     // Access key can be configured via environment variable VITE_WEB3FORMS_KEY
     const apiKey =
-      import.meta.env.VITE_WEB3FORMS_KEY || 'PLACEHOLDER_KEY_WAITING_CONFIGURATION';
+      import.meta.env.VITE_WEB3FORMS_KEY?.trim() || 'PLACEHOLDER_KEY_WAITING_CONFIGURATION';
 
     if (apiKey === 'PLACEHOLDER_KEY_WAITING_CONFIGURATION') {
       // If no live key is set yet, provide clear informative status
@@ -56,9 +72,9 @@ export const ContactForm: React.FC = () => {
       setTimeout(() => {
         setStatus('error');
         setErrorMessage(
-          'Service de réception en cours de configuration. En attendant l\'activation de la clé Web3Forms, vous pouvez me contacter directement via GitHub.'
+          'Service de réception en cours de configuration. En attendant l\'activation de la clé Web3Forms, vous pouvez me contacter directement via WhatsApp ou par e-mail.'
         );
-      }, 800);
+      }, 400);
       return;
     }
 
@@ -71,11 +87,11 @@ export const ContactForm: React.FC = () => {
         },
         body: JSON.stringify({
           access_key: apiKey,
-          name: formData.name,
-          email: formData.email,
-          subject: `[Portfolio M.TOURE] ${formData.subject} - De ${formData.name}`,
-          message: formData.message,
-          from_name: formData.name,
+          name: trimmedName,
+          email: trimmedEmail,
+          subject: `[Portfolio M.TOURE] ${formData.subject} - De ${trimmedName}`,
+          message: trimmedMessage,
+          from_name: trimmedName,
         }),
       });
 
@@ -94,10 +110,10 @@ export const ContactForm: React.FC = () => {
         setStatus('error');
         setErrorMessage(
           result.message ||
-            'Une erreur est survenue lors de la transmission. Veuillez réessayer ou utiliser GitHub.'
+            'Une erreur est survenue lors de la transmission. Veuillez réessayer ou utiliser WhatsApp / e-mail.'
         );
       }
-    } catch (err) {
+    } catch {
       setStatus('error');
       setErrorMessage(
         'Impossible d\'établir la connexion avec le serveur d\'envoi. Vérifiez votre connexion internet.'
@@ -120,30 +136,6 @@ export const ContactForm: React.FC = () => {
           autoComplete="off"
         />
       </div>
-
-      {/* Success Notification Box */}
-      {status === 'success' && (
-        <div className={styles.successBanner} role="alert">
-          <CheckCircle2 size={24} className={styles.successIcon} />
-          <div className={styles.successText}>
-            <h4>Message envoyé avec succès</h4>
-            <p>
-              Merci pour votre intérêt. J'ai bien reçu votre message et reviendrai vers vous dès que possible.
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* Error Notification Box */}
-      {status === 'error' && (
-        <div className={styles.errorBanner} role="alert">
-          <AlertCircle size={24} className={styles.errorIcon} />
-          <div className={styles.errorText}>
-            <h4>Erreur d'envoi</h4>
-            <p>{errorMessage}</p>
-          </div>
-        </div>
-      )}
 
       <div className={styles.fieldsGrid}>
         {/* Name Field */}
@@ -221,6 +213,30 @@ export const ContactForm: React.FC = () => {
           disabled={status === 'submitting'}
         />
       </div>
+
+      {/* Success Notification Box (right above submit button for immediate visibility) */}
+      {status === 'success' && (
+        <div className={styles.successBanner} role="alert">
+          <CheckCircle2 size={24} className={styles.successIcon} />
+          <div className={styles.successText}>
+            <h4>Message envoyé avec succès</h4>
+            <p>
+              Merci pour votre intérêt. J'ai bien reçu votre message et reviendrai vers vous dès que possible.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Error Notification Box (right above submit button for immediate visibility) */}
+      {status === 'error' && (
+        <div className={styles.errorBanner} role="alert">
+          <AlertCircle size={24} className={styles.errorIcon} />
+          <div className={styles.errorText}>
+            <h4>Erreur d'envoi</h4>
+            <p>{errorMessage}</p>
+          </div>
+        </div>
+      )}
 
       {/* Submit Action */}
       <button
