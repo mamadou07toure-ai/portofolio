@@ -31,8 +31,9 @@ export const CallToAction: React.FC = () => {
             <div className={styles.actions}>
               <Button
                 to="/contact"
-                variant="primary"
+                variant="light"
                 size="md"
+                className={styles.ctaPrimaryBtn}
                 icon={<Send size={16} />}
               >
                 Envoyer un message

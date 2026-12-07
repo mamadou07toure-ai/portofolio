@@ -5,7 +5,7 @@
 import { PageSEO } from '@/types';
 
 // Domaine configurable pour la production
-export const SITE_URL = 'https://mamadou-toure.vercel.app';
+export const SITE_URL = 'https://mamadou-toure.mamadou07toure.workers.dev';
 export const SITE_NAME = 'M.TOURE · Portfolio Officiel';
 
 export const seoData: Record<string, PageSEO> = {

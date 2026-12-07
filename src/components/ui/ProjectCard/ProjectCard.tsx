@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Globe, Smartphone, Bot, Server } from 'lucide-react';
+import { ExternalLink, Globe, Smartphone, Bot, Server, Lock } from 'lucide-react';
 import { GithubIcon } from '@/components/ui/Icons';
 import { Project } from '@/types';
 import { Tag } from '../Tag/Tag';
@@ -137,6 +137,16 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 <span className={styles.linkText}>{link.label}</span>
               </a>
             ))}
+            {!project.links.some((l) => l.type === 'github') && (
+              <span
+                className={styles.privateBadge}
+                title="Code source privé"
+                aria-label={`Code source privé pour ${project.name}`}
+              >
+                <Lock size={13} />
+                <span className={styles.linkText}>Code privé</span>
+              </span>
+            )}
           </div>
         </header>
 

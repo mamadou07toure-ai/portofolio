@@ -93,7 +93,14 @@ export const Header: React.FC = () => {
       </header>
 
       {/* Fullscreen Editorial Overlay Menu */}
-      <Menu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+      <Menu
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+        onOpenCV={() => {
+          setIsMenuOpen(false);
+          setIsCVOpen(true);
+        }}
+      />
 
       {/* CV Modal */}
       <CVModal isOpen={isCVOpen} onClose={() => setIsCVOpen(false)} />

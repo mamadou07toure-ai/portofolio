@@ -65,6 +65,17 @@ export const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
 
           <a
             href="/assets/cv/mamadou-toure-cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.openPdfBtn}
+            title="Ouvrir le PDF dans un nouvel onglet (recommandé sur mobile)"
+          >
+            <ExternalLink size={15} />
+            <span>Ouvrir</span>
+          </a>
+
+          <a
+            href="/assets/cv/mamadou-toure-cv.pdf"
             download="CV-Mamadou-Toure.pdf"
             className={styles.downloadBtn}
             title="Télécharger une copie PDF du CV"

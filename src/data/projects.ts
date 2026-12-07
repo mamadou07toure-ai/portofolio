@@ -57,7 +57,13 @@ export const projects: Project[] = [
     ],
     image: '/assets/projects/centama.svg',
     imageAlt: 'Interface mobile et dashboard de détection des risques CENTAMA IA',
-    links: [],
+    links: [
+      {
+        type: 'website',
+        url: 'https://centamaai.com/',
+        label: 'Visiter le site',
+      },
+    ],
     featured: true,
     order: 2,
     year: 2026,

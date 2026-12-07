@@ -118,6 +118,7 @@
 
 .socialRow {
   display: flex;
+  flex-wrap: wrap;
   gap: $space-md;
   margin-top: $space-xs;
 }
@@ -133,6 +134,46 @@
 
   &:hover {
     color: $color-red;
+  }
+}
+
+.socialPlaceholder {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: #555555;
+  font-style: italic;
+}
+
+.menuFooterActions {
+  margin-top: $space-xl;
+  display: flex;
+  align-items: center;
+}
+
+.cvActionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 12px 20px;
+  border: 1px solid rgba(215, 25, 45, 0.45);
+  background-color: rgba(215, 25, 45, 0.1);
+  color: #ffffff;
+  border-radius: $radius-sm;
+  transition: all $duration-fast ease;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $color-red;
+    border-color: $color-red;
+    box-shadow: 0 4px 16px rgba(215, 25, 45, 0.35);
   }
 }
 

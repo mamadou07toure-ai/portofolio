@@ -243,6 +243,21 @@
   }
 }
 
+.privateBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: $radius-sm;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #888896;
+  font-family: $font-mono;
+  font-size: 0.675rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
 .description {
   font-size: 0.8125rem;
   color: #9e9ea7;

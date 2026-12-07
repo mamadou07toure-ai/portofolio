@@ -25,13 +25,6 @@ export const About: React.FC = () => {
       date: '2023–2026',
       description: 'Formation universitaire complète de 3 ans en génie logiciel et informatique.',
     },
-    {
-      id: 'cert-3',
-      title: 'Certificat Technique Additionnel',
-      issuer: 'Organisme certifié (En cours de numérisation)',
-      date: '2026',
-      description: 'Document officiel en attente d\'intégration définitive.',
-    },
   ];
 
   return (

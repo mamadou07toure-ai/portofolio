@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ExternalLink } from 'lucide-react';
-import { GithubIcon } from '@/components/ui/Icons';
+import { ArrowRight, ExternalLink, FileText } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from '@/components/ui/Icons';
 import { navItems } from '@/data/navigation';
 import { personalInfo, socialLinks } from '@/data/personal';
 import styles from './Menu.module.scss';
@@ -10,9 +10,10 @@ import styles from './Menu.module.scss';
 interface MenuProps {
   isOpen: boolean;
   onClose: () => void;
+  onOpenCV?: () => void;
 }
 
-export const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
+export const Menu: React.FC<MenuProps> = ({ isOpen, onClose, onOpenCV }) => {
   const location = useLocation();
 
   // Prevent background scroll when menu is open
@@ -60,7 +61,7 @@ export const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
               </div>
 
               <div className={styles.quoteBox}>
-                <span className={styles.quoteTag}>[ VISION ]</span>
+                <span className={styles.quoteTag}>VISION</span>
                 <p className={styles.quoteText}>« {personalInfo.slogan} »</p>
               </div>
 
@@ -70,22 +71,31 @@ export const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                   Conakry, Guinée
                 </p>
                 <div className={styles.socialRow}>
-                  {socialLinks.map((s) => (
-                    <a
-                      key={s.platform}
-                      href={s.url}
-                      target={s.placeholder ? undefined : '_blank'}
-                      rel="noopener noreferrer"
-                      className={styles.socialLink}
-                    >
-                      {s.platform === 'GitHub' ? (
-                        <GithubIcon size={16} />
-                      ) : (
-                        <ExternalLink size={16} />
-                      )}
-                      <span>{s.platform}</span>
-                    </a>
-                  ))}
+                  {socialLinks.map((s) =>
+                    s.placeholder ? (
+                      <span key={s.platform} className={styles.socialPlaceholder}>
+                        <LinkedinIcon size={16} />
+                        <span>{s.platform} (Bientôt)</span>
+                      </span>
+                    ) : (
+                      <a
+                        key={s.platform}
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.socialLink}
+                      >
+                        {s.platform === 'GitHub' ? (
+                          <GithubIcon size={16} />
+                        ) : s.platform === 'WhatsApp' ? (
+                          <WhatsappIcon size={16} />
+                        ) : (
+                          <ExternalLink size={16} />
+                        )}
+                        <span>{s.platform}</span>
+                      </a>
+                    )
+                  )}
                 </div>
               </div>
             </div>
@@ -120,6 +130,19 @@ export const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                   );
                 })}
               </ul>
+
+              {onOpenCV && (
+                <div className={styles.menuFooterActions}>
+                  <button
+                    type="button"
+                    className={styles.cvActionBtn}
+                    onClick={onOpenCV}
+                  >
+                    <FileText size={16} />
+                    <span>Voir mon CV</span>
+                  </button>
+                </div>
+              )}
             </nav>
           </div>
         </motion.div>

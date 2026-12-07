@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mamadou-toure.vercel.app/sitemap.xml
+Sitemap: https://mamadou-toure.mamadou07toure.workers.dev/sitemap.xml

@@ -11,6 +11,7 @@ const Expertise = lazy(() => import('@/pages/Expertise/Expertise'));
 const About = lazy(() => import('@/pages/About/About'));
 const Journey = lazy(() => import('@/pages/Journey/Journey'));
 const Contact = lazy(() => import('@/pages/Contact/Contact'));
+const NotFound = lazy(() => import('@/pages/NotFound/NotFound'));
 
 export const App: React.FC = () => {
   return (
@@ -25,8 +26,8 @@ export const App: React.FC = () => {
             <Route path="/a-propos" element={<About />} />
             <Route path="/parcours" element={<Journey />} />
             <Route path="/contact" element={<Contact />} />
-            {/* Fallback to home */}
-            <Route path="*" element={<Navigate to="/" replace />} />
+            {/* 404 Page */}
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </PageLayout>

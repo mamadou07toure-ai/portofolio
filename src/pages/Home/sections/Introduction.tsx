@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { ArrowRight, FileText, MapPin, GraduationCap, Award, Briefcase, Cpu } from 'lucide-react';
 import { WhatsappIcon } from '@/components/ui/Icons';
-import { personalInfo, stats } from '@/data/personal';
+import { personalInfo } from '@/data/personal';
+import { projects } from '@/data/projects';
+import { technologies } from '@/data/expertise';
 import { Button } from '@/components/ui/Button/Button';
 import { CVModal } from '@/components/ui/CVModal/CVModal';
 import { ScrollReveal } from '@/components/animations/ScrollReveal/ScrollReveal';
@@ -39,12 +41,12 @@ export const Introduction: React.FC = () => {
             <ScrollReveal direction="up" delay={0.25}>
               <div className={styles.statsRow}>
                 <div className={styles.statItem}>
-                  <span className={styles.statVal}>06</span>
+                  <span className={styles.statVal}>{String(projects.length).padStart(2, '0')}</span>
                   <span className={styles.statLabel}>Projets</span>
                 </div>
                 <div className={styles.statDivider} />
                 <div className={styles.statItem}>
-                  <span className={styles.statVal}>19</span>
+                  <span className={styles.statVal}>{String(technologies.length).padStart(2, '0')}</span>
                   <span className={styles.statLabel}>Technologies</span>
                 </div>
                 <div className={styles.statDivider} />
