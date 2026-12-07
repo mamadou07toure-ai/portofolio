@@ -126,7 +126,7 @@ export const ContactForm: React.FC = () => {
         {/* Name Field */}
         <div className={styles.fieldGroup}>
           <label htmlFor="name" className={styles.label}>
-            Votre nom complet <span className={styles.required}>*</span>
+            Nom complet <span className={styles.required}>*</span>
           </label>
           <input
             type="text"
@@ -144,7 +144,7 @@ export const ContactForm: React.FC = () => {
         {/* Email Field */}
         <div className={styles.fieldGroup}>
           <label htmlFor="email" className={styles.label}>
-            Adresse e-mail professionnelle <span className={styles.required}>*</span>
+            Adresse e-mail <span className={styles.required}>*</span>
           </label>
           <input
             type="email"
@@ -163,7 +163,7 @@ export const ContactForm: React.FC = () => {
       {/* Subject Field */}
       <div className={styles.fieldGroup}>
         <label htmlFor="subject" className={styles.label}>
-          Objet de la prise de contact <span className={styles.required}>*</span>
+          Objet <span className={styles.required}>*</span>
         </label>
         <select
           id="subject"
@@ -183,13 +183,19 @@ export const ContactForm: React.FC = () => {
 
       {/* Message Field */}
       <div className={styles.fieldGroup}>
-        <label htmlFor="message" className={styles.label}>
-          Votre message <span className={styles.required}>*</span>
-        </label>
+        <div className={styles.labelRow}>
+          <label htmlFor="message" className={styles.label}>
+            Message <span className={styles.required}>*</span>
+          </label>
+          <span className={styles.charCount} aria-live="polite">
+            {formData.message.length} / 5000
+          </span>
+        </div>
         <textarea
           id="message"
           name="message"
           required
+          maxLength={5000}
           rows={6}
           placeholder="Détaillez votre projet, proposition de collaboration ou opportunité..."
           value={formData.message}
