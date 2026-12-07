@@ -85,13 +85,17 @@ export const About: React.FC = () => {
             <ScrollReveal direction="left" delay={0.2} className={styles.storyVisualCol}>
               <div className={styles.photoContainer}>
                 <div className={styles.photoAmbientGlow} />
-                <img
-                  src="/assets/profile/portrait.png"
-                  alt="Portrait de Mamadou Touré"
-                  className={styles.portraitImg}
-                  width="819"
-                  height="1024"
-                />
+                <picture style={{ display: 'contents' }}>
+                  <source srcSet="/assets/profile/portrait.webp" type="image/webp" />
+                  <img
+                    src="/assets/profile/portrait.png"
+                    alt="Portrait de Mamadou Touré"
+                    className={styles.portraitImg}
+                    width="819"
+                    height="1024"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </ScrollReveal>
           </div>
