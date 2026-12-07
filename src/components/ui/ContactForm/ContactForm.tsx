@@ -61,43 +61,28 @@ export const ContactForm: React.FC = () => {
     setStatus('submitting');
     setErrorMessage('');
 
-    // Web3Forms API Integration
-    // Access key can be configured via environment variable VITE_WEB3FORMS_KEY
-    const apiKey =
-      import.meta.env.VITE_WEB3FORMS_KEY?.trim() || 'PLACEHOLDER_KEY_WAITING_CONFIGURATION';
-
-    if (apiKey === 'PLACEHOLDER_KEY_WAITING_CONFIGURATION') {
-      // If no live key is set yet, provide clear informative status
-      // instead of silent fake success
-      setTimeout(() => {
-        setStatus('error');
-        setErrorMessage(
-          'Service de réception en cours de configuration. En attendant l\'activation de la clé Web3Forms, vous pouvez me contacter directement via WhatsApp ou par e-mail.'
-        );
-      }, 400);
-      return;
-    }
-
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          access_key: apiKey,
           name: trimmedName,
           email: trimmedEmail,
-          subject: `[Portfolio M.TOURE] ${formData.subject} - De ${trimmedName}`,
+          subject: formData.subject,
           message: trimmedMessage,
-          from_name: trimmedName,
+          honeypot: formData.honeypot,
         }),
       });
 
-      const result = await response.json();
+      const contentType = response.headers.get('content-type') || '';
+      const result = contentType.includes('application/json')
+        ? ((await response.json()) as { success?: boolean; message?: string })
+        : null;
 
-      if (response.ok && result.success) {
+      if (response.ok && result?.success) {
         setStatus('success');
         setFormData({
           name: '',
@@ -109,7 +94,7 @@ export const ContactForm: React.FC = () => {
       } else {
         setStatus('error');
         setErrorMessage(
-          result.message ||
+          result?.message ||
             'Une erreur est survenue lors de la transmission. Veuillez réessayer ou utiliser WhatsApp / e-mail.'
         );
       }
