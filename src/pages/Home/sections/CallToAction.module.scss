@@ -9,6 +9,11 @@
   @include laptop {
     padding-bottom: $space-3xl;
   }
+
+  @include mobile {
+    padding-top: $space-lg;
+    padding-bottom: $space-2xl;
+  }
 }
 
 .container {

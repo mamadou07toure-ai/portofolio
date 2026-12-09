@@ -1,6 +1,78 @@
-import React, { useEffect } from 'react';
+import React, { lazy, Suspense, useEffect, useSyncExternalStore } from 'react';
 import { Download, Printer, X, ExternalLink } from 'lucide-react';
 import styles from './CVModal.module.scss';
+
+const PDF_JS_VIEWER_QUERY =
+  '(max-width: 1024px), (any-pointer: coarse) and (max-width: 1440px)';
+
+const MobilePdfViewer = lazy(() => import('./MobilePdfViewer'));
+
+const subscribeToPdfJsViewer = (onChange: () => void) => {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return () => {};
+  }
+
+  const mediaQuery = window.matchMedia(PDF_JS_VIEWER_QUERY);
+
+  if (typeof mediaQuery.addEventListener === 'function') {
+    mediaQuery.addEventListener('change', onChange);
+    return () => mediaQuery.removeEventListener('change', onChange);
+  }
+
+  mediaQuery.addListener(onChange);
+  return () => mediaQuery.removeListener(onChange);
+};
+
+const getPdfJsViewerSnapshot = () =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia(PDF_JS_VIEWER_QUERY).matches;
+
+interface MobileViewerBoundaryProps {
+  children: React.ReactNode;
+}
+
+interface MobileViewerBoundaryState {
+  hasError: boolean;
+}
+
+class MobileViewerBoundary extends React.Component<
+  MobileViewerBoundaryProps,
+  MobileViewerBoundaryState
+> {
+  state: MobileViewerBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError(): MobileViewerBoundaryState {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className={styles.mobileViewerError} role="alert">
+          <p>Le lecteur intégré n’a pas pu démarrer sur cet appareil.</p>
+          <div className={styles.mobileViewerErrorActions}>
+            <a
+              href="/assets/cv/mamadou-toure-cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ouvrir le PDF
+            </a>
+            <a
+              href="/assets/cv/mamadou-toure-cv.pdf"
+              download="CV-Mamadou-Toure.pdf"
+            >
+              Télécharger le PDF
+            </a>
+          </div>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
 
 interface CVModalProps {
   isOpen: boolean;
@@ -8,6 +80,11 @@ interface CVModalProps {
 }
 
 export const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
+  const isPdfJsViewer = useSyncExternalStore(
+    subscribeToPdfJsViewer,
+    getPdfJsViewerSnapshot,
+    () => false,
+  );
   // Lock body scroll while modal is active
   useEffect(() => {
     if (isOpen) {
@@ -48,7 +125,8 @@ export const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
         <div className={styles.titleArea}>
           <span className={styles.badgeMonogram}>M.TOURE</span>
           <span className={styles.barTitle} id="cv-modal-title">
-            CURRICULUM VITÆ OFFICIEL · 2026
+            <span className={styles.fullTitle}>CURRICULUM VITAE</span>
+            <span className={styles.compactTitle}>CV</span>
           </span>
         </div>
 
@@ -68,7 +146,7 @@ export const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.openPdfBtn}
-            title="Ouvrir le PDF dans un nouvel onglet (recommandé sur mobile)"
+            title="Ouvrir le PDF dans un nouvel onglet"
           >
             <ExternalLink size={15} />
             <span>Ouvrir</span>
@@ -91,17 +169,32 @@ export const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
             aria-label="Fermer le CV"
           >
             <X size={18} />
+            <span className={styles.closeText}>Fermer</span>
           </button>
         </div>
       </div>
 
-      {/* Direct Native PDF Document Viewer — Exactly as uploaded */}
+      {/* PDF.js on compact and touch-first screens; native PDF viewer on desktop. */}
       <div className={styles.pdfContainer} onClick={(e) => e.stopPropagation()}>
-        <iframe
-          src="/assets/cv/mamadou-toure-cv.pdf#toolbar=1&navpanes=0&view=FitH"
-          title="Curriculum Vitæ de Mamadou Touré"
-          className={styles.pdfFrame}
-        />
+        {isPdfJsViewer ? (
+          <MobileViewerBoundary>
+            <Suspense
+              fallback={
+                <div className={styles.mobileViewerPending} role="status">
+                  Préparation du lecteur PDF…
+                </div>
+              }
+            >
+              <MobilePdfViewer file="/assets/cv/mamadou-toure-cv.pdf" />
+            </Suspense>
+          </MobileViewerBoundary>
+        ) : (
+          <iframe
+            src="/assets/cv/mamadou-toure-cv.pdf#toolbar=1&navpanes=0&view=FitH"
+            title="CV de Mamadou Touré"
+            className={styles.pdfFrame}
+          />
+        )}
       </div>
     </div>
   );

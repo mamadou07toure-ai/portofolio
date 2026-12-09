@@ -60,7 +60,7 @@ export const Introduction: React.FC = () => {
 
           {/* Right Column: "En bref" Executive Card */}
           <div className={styles.rightCol}>
-            <ScrollReveal direction="left" delay={0.2}>
+            <ScrollReveal direction="left" delay={0.2} className={styles.summaryReveal}>
               <div className={styles.summaryCard}>
                 <div className={styles.cardHeader}>
                   <span className={styles.cardTag}>En bref</span>

@@ -25,6 +25,14 @@
     border-bottom: none;
     box-shadow: none;
   }
+
+  @include mobile {
+    height: 68px;
+
+    &.scrolled {
+      height: 64px;
+    }
+  }
 }
 
 .inner {

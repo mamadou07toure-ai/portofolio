@@ -75,6 +75,11 @@
 .storySection {
   padding-top: $space-section;
   padding-bottom: $space-section;
+
+  @include mobile {
+    padding-top: $space-2xl;
+    padding-bottom: $space-2xl;
+  }
 }
 
 .storyGrid {
@@ -166,6 +171,10 @@
 // Section 2: Academic
 .academicSection {
   padding-bottom: $space-section;
+
+  @include mobile {
+    padding-bottom: $space-2xl;
+  }
 }
 
 .academicCard {
@@ -278,6 +287,10 @@
 // Section 3: Vision (20% white balance section)
 .visionSection {
   padding-bottom: $space-section;
+
+  @include mobile {
+    padding-bottom: $space-2xl;
+  }
 }
 
 .visionBox {
@@ -335,6 +348,10 @@
 // Section 4: Certifications
 .certSection {
   padding-bottom: $space-section;
+
+  @include mobile {
+    padding-bottom: $space-2xl;
+  }
 }
 
 .certHeader {
@@ -464,6 +481,10 @@
 // Section 5: Interests
 .interestsSection {
   padding-bottom: $space-section;
+
+  @include mobile {
+    padding-bottom: $space-2xl;
+  }
 }
 
 .interestsGrid {

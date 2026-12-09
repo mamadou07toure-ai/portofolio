@@ -12,6 +12,11 @@
     padding-top: $space-3xl;
     padding-bottom: $space-3xl;
   }
+
+  @include mobile {
+    padding-top: $space-2xl;
+    padding-bottom: $space-2xl;
+  }
 }
 
 .container {

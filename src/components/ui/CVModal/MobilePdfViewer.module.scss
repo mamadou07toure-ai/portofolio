@@ -1,0 +1,115 @@
+@use '@/styles/variables' as *;
+
+.viewer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  color: $color-white;
+  background-color: #101012;
+}
+
+.toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 48px;
+  padding: 4px 8px;
+  background-color: #19191c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.controlGroup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.controlButton {
+  display: inline-flex;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: #e7e7eb;
+  background-color: #252529;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: $radius-sm;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color $duration-fast ease, border-color $duration-fast ease;
+
+  &:hover:not(:disabled) {
+    background-color: #303036;
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+
+  &:disabled {
+    color: #66666f;
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-red;
+    outline-offset: 2px;
+  }
+}
+
+.readout {
+  min-width: 42px;
+  color: #c9c9cf;
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pageViewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px 12px 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background-color: #101012;
+}
+
+.document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  min-width: 100%;
+}
+
+.page {
+  flex: 0 0 auto;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+}
+
+.documentState {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 180px;
+  padding: 24px;
+  color: #c0c0c8;
+  font-family: $font-body;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.error {
+  color: #f2b5bd;
+}

@@ -14,6 +14,11 @@
     padding-top: $space-3xl;
     padding-bottom: $space-3xl;
   }
+
+  @include mobile {
+    padding-top: $space-2xl;
+    padding-bottom: $space-2xl;
+  }
 }
 
 .container {
@@ -83,15 +88,17 @@
 // --- Stats Row ---
 
 .statsRow {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr) 1px minmax(0, 1fr);
   align-items: center;
-  gap: $space-lg;
+  gap: clamp(8px, 1.5vw, 24px);
   padding-top: $space-md;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 
   @include mobile {
-    gap: $space-md;
-    flex-wrap: wrap;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    align-items: start;
   }
 }
 
@@ -108,6 +115,10 @@
   color: $color-white;
   line-height: 1;
   letter-spacing: -0.03em;
+
+  @include mobile {
+    font-size: 1.65rem;
+  }
 }
 
 .statLabel {
@@ -116,6 +127,11 @@
   letter-spacing: 0.08em;
   color: #777788;
   text-transform: uppercase;
+
+  @include mobile {
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
 }
 
 .statDivider {
@@ -135,8 +151,15 @@
   justify-content: flex-end;
 
   @include laptop {
-    justify-content: stretch;
+    justify-content: flex-start;
   }
+}
+
+.summaryReveal {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  min-width: 0;
 }
 
 .summaryCard {
@@ -150,6 +173,10 @@
   flex-direction: column;
   gap: $space-md;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+  @include laptop {
+    max-width: none;
+  }
 
   @include mobile {
     padding: $space-md;
@@ -229,6 +256,16 @@
   margin-top: $space-xs;
   padding-top: $space-sm;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+  @include mobile {
+    flex-wrap: wrap;
+
+    a:first-child,
+    button:first-child {
+      flex: 1;
+      min-width: 0;
+    }
+  }
 }
 
 .whatsappIconBtn {

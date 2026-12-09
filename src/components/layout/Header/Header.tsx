@@ -69,7 +69,7 @@ export const Header: React.FC = () => {
               type="button"
               className={styles.cvBtn}
               onClick={() => setIsCVOpen(true)}
-              aria-label="Voir mon Curriculum Vitæ"
+              aria-label="Voir mon CV"
             >
               Voir mon CV
             </button>
